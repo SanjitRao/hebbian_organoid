@@ -1,0 +1,7 @@
+# Use an older release rather than compile one: new numba has no wheel for Intel Macs
+--prefer-binary
+numpy>=2.0
+numba>=0.60
+matplotlib>=3.9
+pillow>=11
+pytest>=8

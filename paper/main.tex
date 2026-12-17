@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[round]{natbib}
+\usepackage[hidelinks]{hyperref}
+
+\title{Training a Simulated Spiking Culture to Balance a Pole\\ with Hebbian Plasticity and Stimulated Feedback}
+\author{Sanjit Rao}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\input{abstract}
+
+\section{Introduction}
+Living neural cultures can be placed in closed loop with a simulated world. Cultured neurons on electrode arrays have been trained in a simplified version of Pong \citep{kagan2022}, and cortical organoids have been trained on the cart-pole task, where for most organoids training signals chosen by artificial reinforcement learning gave better performance than random signals or none \citep{robbins2026}. Such experiments show that tissue can improve, but the synaptic changes responsible are hard to observe.
+
+A simulation makes them observable. Here we ask whether a recurrent spiking network can learn a feedback-control task when its plasticity is local and Hebbian, its only instruction is a scalar training signal, and its input electrodes and output decoder are fixed. The last condition matters. If a trained readout were allowed, as in reservoir computing, the readout could solve the task while the tissue learned nothing.
+
+We then ask how that signal could reach the synapses. Models of reward-modulated plasticity usually broadcast it, as a diffuse neuromodulator such as dopamine might \citep{fremaux2016}. An electrode array cannot do this: it can only stimulate neurons. We therefore test a second tissue in which a quarter of the neurons receive the feedback as stimulation, a separate quarter receive the sensory input, and feedback reaches synapses only through spikes.
+
+Spiking networks have learned cart-pole before, using an actor--critic architecture with place-cell-like input \citep{fremaux2013}, and reward-modulated Hebbian rules have explained how motor cortex adapts to an imposed decoder \citep{legenstein2010}. Dendritic input has been proposed to steer plasticity in hierarchical networks \citep{payeur2021}. We combine these ideas in an all-to-all recurrent culture with an electrode-array interface, and test which ingredients matter with shuffled, constant and failure-only signals and with alternative Hebbian rules.
+
+\input{methods}
+
+\input{results}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}

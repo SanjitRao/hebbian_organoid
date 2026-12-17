@@ -1,0 +1,49 @@
+condition,seed,mode,mean
+seg_stim,10,no rest,257.65
+seg_stim,10,rest,23.525
+seg_stim,10,"rest, third factor blocked",223.05
+seg_stim,10,"rest, steady feedback stimulation",175.1
+seg_stim,11,no rest,128.65
+seg_stim,11,rest,19.7
+seg_stim,11,"rest, third factor blocked",32.925
+seg_stim,11,"rest, steady feedback stimulation",32.35
+seg_stim,12,no rest,172.125
+seg_stim,12,rest,29.925
+seg_stim,12,"rest, third factor blocked",141.125
+seg_stim,12,"rest, steady feedback stimulation",112.45
+seg_stim,13,no rest,43.025
+seg_stim,13,rest,9.575
+seg_stim,13,"rest, third factor blocked",75.525
+seg_stim,13,"rest, steady feedback stimulation",60.875
+seg_stim,14,no rest,148.25
+seg_stim,14,rest,43.375
+seg_stim,14,"rest, third factor blocked",113.825
+seg_stim,14,"rest, steady feedback stimulation",104.175
+seg_stim,15,no rest,264.725
+seg_stim,15,rest,10.175
+seg_stim,15,"rest, third factor blocked",180.9
+seg_stim,15,"rest, steady feedback stimulation",195.05
+seg_stim,16,no rest,161.725
+seg_stim,16,rest,12.25
+seg_stim,16,"rest, third factor blocked",172.675
+seg_stim,16,"rest, steady feedback stimulation",178.5
+seg_stim,17,no rest,139.85
+seg_stim,17,rest,19.1
+seg_stim,17,"rest, third factor blocked",129.975
+seg_stim,17,"rest, steady feedback stimulation",147.625
+seg_stim,18,no rest,108.35
+seg_stim,18,rest,22.475
+seg_stim,18,"rest, third factor blocked",104.0
+seg_stim,18,"rest, steady feedback stimulation",132.875
+seg_stim,19,no rest,150.9
+seg_stim,19,rest,12.275
+seg_stim,19,"rest, third factor blocked",221.45
+seg_stim,19,"rest, steady feedback stimulation",208.975
+seg_stim,20,no rest,186.35
+seg_stim,20,rest,14.45
+seg_stim,20,"rest, third factor blocked",150.175
+seg_stim,20,"rest, steady feedback stimulation",166.725
+seg_stim,21,no rest,157.375
+seg_stim,21,rest,30.75
+seg_stim,21,"rest, third factor blocked",121.475
+seg_stim,21,"rest, steady feedback stimulation",111.725

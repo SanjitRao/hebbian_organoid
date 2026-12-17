@@ -1,0 +1,325 @@
+condition,seed,test,mean,frac_full
+feedback,10,baseline,450.85,0.65
+feedback,10,pole half length,463.725,0.7
+feedback,10,pole double length,457.025,0.7
+feedback,10,pole mass x3,464.45,0.65
+feedback,10,motor 25% weaker,451.725,0.575
+feedback,10,10% of neurons lost,190.65,0.0
+feedback,10,25% of neurons lost,42.85,0.0
+feedback,10,10 min rest,177.675,0.0
+feedback,10,45 min rest,358.05,0.3
+feedback,11,baseline,173.95,0.0
+feedback,11,pole half length,140.7,0.0
+feedback,11,pole double length,190.45,0.0
+feedback,11,pole mass x3,173.875,0.0
+feedback,11,motor 25% weaker,172.475,0.0
+feedback,11,10% of neurons lost,175.35,0.0
+feedback,11,25% of neurons lost,132.0,0.0
+feedback,11,10 min rest,166.15,0.0
+feedback,11,45 min rest,25.45,0.0
+feedback,12,baseline,325.875,0.075
+feedback,12,pole half length,307.425,0.05
+feedback,12,pole double length,342.075,0.15
+feedback,12,pole mass x3,314.0,0.075
+feedback,12,motor 25% weaker,332.825,0.15
+feedback,12,10% of neurons lost,276.8,0.05
+feedback,12,25% of neurons lost,100.2,0.0
+feedback,12,10 min rest,324.375,0.05
+feedback,12,45 min rest,81.225,0.0
+feedback,13,baseline,351.675,0.175
+feedback,13,pole half length,307.65,0.05
+feedback,13,pole double length,361.05,0.225
+feedback,13,pole mass x3,348.05,0.05
+feedback,13,motor 25% weaker,342.15,0.175
+feedback,13,10% of neurons lost,398.125,0.225
+feedback,13,25% of neurons lost,140.0,0.0
+feedback,13,10 min rest,149.9,0.0
+feedback,13,45 min rest,303.95,0.125
+feedback,14,baseline,263.4,0.0
+feedback,14,pole half length,171.3,0.025
+feedback,14,pole double length,266.825,0.0
+feedback,14,pole mass x3,256.0,0.025
+feedback,14,motor 25% weaker,245.475,0.0
+feedback,14,10% of neurons lost,69.875,0.0
+feedback,14,25% of neurons lost,117.05,0.0
+feedback,14,10 min rest,136.55,0.0
+feedback,14,45 min rest,292.075,0.05
+feedback,15,baseline,189.7,0.0
+feedback,15,pole half length,230.575,0.05
+feedback,15,pole double length,183.1,0.0
+feedback,15,pole mass x3,184.575,0.0
+feedback,15,motor 25% weaker,177.525,0.0
+feedback,15,10% of neurons lost,145.575,0.0
+feedback,15,25% of neurons lost,111.65,0.0
+feedback,15,10 min rest,177.775,0.0
+feedback,15,45 min rest,107.475,0.0
+feedback,16,baseline,491.575,0.85
+feedback,16,pole half length,428.325,0.6
+feedback,16,pole double length,487.45,0.85
+feedback,16,pole mass x3,483.95,0.85
+feedback,16,motor 25% weaker,480.075,0.675
+feedback,16,10% of neurons lost,207.7,0.0
+feedback,16,25% of neurons lost,187.6,0.0
+feedback,16,10 min rest,360.8,0.4
+feedback,16,45 min rest,103.575,0.0
+feedback,17,baseline,311.55,0.075
+feedback,17,pole half length,194.575,0.025
+feedback,17,pole double length,317.45,0.025
+feedback,17,pole mass x3,315.175,0.1
+feedback,17,motor 25% weaker,303.925,0.0
+feedback,17,10% of neurons lost,189.55,0.0
+feedback,17,25% of neurons lost,203.45,0.0
+feedback,17,10 min rest,322.825,0.175
+feedback,17,45 min rest,120.55,0.0
+feedback,18,baseline,384.675,0.125
+feedback,18,pole half length,465.6,0.675
+feedback,18,pole double length,352.8,0.075
+feedback,18,pole mass x3,388.05,0.2
+feedback,18,motor 25% weaker,379.625,0.075
+feedback,18,10% of neurons lost,426.95,0.425
+feedback,18,25% of neurons lost,229.175,0.0
+feedback,18,10 min rest,486.55,0.875
+feedback,18,45 min rest,158.425,0.0
+feedback,19,baseline,200.2,0.0
+feedback,19,pole half length,204.9,0.0
+feedback,19,pole double length,201.775,0.0
+feedback,19,pole mass x3,197.675,0.0
+feedback,19,motor 25% weaker,199.075,0.0
+feedback,19,10% of neurons lost,259.275,0.0
+feedback,19,25% of neurons lost,130.775,0.0
+feedback,19,10 min rest,235.425,0.0
+feedback,19,45 min rest,131.375,0.0
+feedback,20,baseline,262.575,0.0
+feedback,20,pole half length,228.85,0.0
+feedback,20,pole double length,269.725,0.025
+feedback,20,pole mass x3,254.225,0.0
+feedback,20,motor 25% weaker,255.0,0.0
+feedback,20,10% of neurons lost,282.25,0.0
+feedback,20,25% of neurons lost,339.525,0.125
+feedback,20,10 min rest,162.225,0.0
+feedback,20,45 min rest,141.825,0.0
+feedback,21,baseline,381.1,0.25
+feedback,21,pole half length,201.925,0.0
+feedback,21,pole double length,379.325,0.25
+feedback,21,pole mass x3,367.85,0.275
+feedback,21,motor 25% weaker,379.55,0.225
+feedback,21,10% of neurons lost,325.55,0.1
+feedback,21,25% of neurons lost,184.6,0.0
+feedback,21,10 min rest,343.475,0.125
+feedback,21,45 min rest,266.125,0.05
+seg_stim,10,baseline,257.65,0.025
+seg_stim,10,pole half length,149.05,0.0
+seg_stim,10,pole double length,287.125,0.075
+seg_stim,10,pole mass x3,252.025,0.05
+seg_stim,10,motor 25% weaker,230.8,0.025
+seg_stim,10,10% of neurons lost,49.85,0.0
+seg_stim,10,25% of neurons lost,19.075,0.0
+seg_stim,10,10 min rest,23.525,0.0
+seg_stim,10,45 min rest,13.925,0.0
+seg_stim,11,baseline,128.65,0.0
+seg_stim,11,pole half length,63.6,0.0
+seg_stim,11,pole double length,143.375,0.0
+seg_stim,11,pole mass x3,98.0,0.0
+seg_stim,11,motor 25% weaker,112.55,0.0
+seg_stim,11,10% of neurons lost,95.925,0.0
+seg_stim,11,25% of neurons lost,63.225,0.0
+seg_stim,11,10 min rest,19.7,0.0
+seg_stim,11,45 min rest,9.4,0.0
+seg_stim,12,baseline,172.125,0.0
+seg_stim,12,pole half length,99.125,0.0
+seg_stim,12,pole double length,214.225,0.0
+seg_stim,12,pole mass x3,157.325,0.0
+seg_stim,12,motor 25% weaker,151.225,0.0
+seg_stim,12,10% of neurons lost,137.0,0.0
+seg_stim,12,25% of neurons lost,62.4,0.0
+seg_stim,12,10 min rest,29.925,0.0
+seg_stim,12,45 min rest,10.65,0.0
+seg_stim,13,baseline,43.025,0.0
+seg_stim,13,pole half length,31.425,0.0
+seg_stim,13,pole double length,63.025,0.0
+seg_stim,13,pole mass x3,41.25,0.0
+seg_stim,13,motor 25% weaker,41.9,0.0
+seg_stim,13,10% of neurons lost,26.95,0.0
+seg_stim,13,25% of neurons lost,20.725,0.0
+seg_stim,13,10 min rest,9.575,0.0
+seg_stim,13,45 min rest,26.275,0.0
+seg_stim,14,baseline,148.25,0.0
+seg_stim,14,pole half length,109.775,0.0
+seg_stim,14,pole double length,138.825,0.0
+seg_stim,14,pole mass x3,128.475,0.0
+seg_stim,14,motor 25% weaker,125.0,0.0
+seg_stim,14,10% of neurons lost,231.65,0.0
+seg_stim,14,25% of neurons lost,92.675,0.0
+seg_stim,14,10 min rest,43.375,0.0
+seg_stim,14,45 min rest,10.15,0.0
+seg_stim,15,baseline,264.725,0.05
+seg_stim,15,pole half length,156.6,0.0
+seg_stim,15,pole double length,239.275,0.05
+seg_stim,15,pole mass x3,224.375,0.0
+seg_stim,15,motor 25% weaker,239.175,0.025
+seg_stim,15,10% of neurons lost,189.375,0.025
+seg_stim,15,25% of neurons lost,83.9,0.0
+seg_stim,15,10 min rest,10.175,0.0
+seg_stim,15,45 min rest,9.475,0.0
+seg_stim,16,baseline,161.725,0.0
+seg_stim,16,pole half length,100.775,0.0
+seg_stim,16,pole double length,178.65,0.0
+seg_stim,16,pole mass x3,151.65,0.0
+seg_stim,16,motor 25% weaker,157.85,0.0
+seg_stim,16,10% of neurons lost,141.1,0.0
+seg_stim,16,25% of neurons lost,62.575,0.0
+seg_stim,16,10 min rest,12.25,0.0
+seg_stim,16,45 min rest,22.775,0.0
+seg_stim,17,baseline,139.85,0.0
+seg_stim,17,pole half length,63.25,0.0
+seg_stim,17,pole double length,185.65,0.0
+seg_stim,17,pole mass x3,141.85,0.0
+seg_stim,17,motor 25% weaker,130.75,0.0
+seg_stim,17,10% of neurons lost,51.675,0.0
+seg_stim,17,25% of neurons lost,26.775,0.0
+seg_stim,17,10 min rest,19.1,0.0
+seg_stim,17,45 min rest,11.575,0.0
+seg_stim,18,baseline,108.35,0.0
+seg_stim,18,pole half length,96.675,0.0
+seg_stim,18,pole double length,129.775,0.0
+seg_stim,18,pole mass x3,104.8,0.0
+seg_stim,18,motor 25% weaker,96.325,0.0
+seg_stim,18,10% of neurons lost,127.8,0.0
+seg_stim,18,25% of neurons lost,74.675,0.0
+seg_stim,18,10 min rest,22.475,0.0
+seg_stim,18,45 min rest,17.6,0.0
+seg_stim,19,baseline,150.9,0.0
+seg_stim,19,pole half length,118.55,0.0
+seg_stim,19,pole double length,144.825,0.0
+seg_stim,19,pole mass x3,126.625,0.0
+seg_stim,19,motor 25% weaker,121.475,0.0
+seg_stim,19,10% of neurons lost,67.95,0.0
+seg_stim,19,25% of neurons lost,23.0,0.0
+seg_stim,19,10 min rest,12.275,0.0
+seg_stim,19,45 min rest,10.55,0.0
+seg_stim,20,baseline,186.35,0.025
+seg_stim,20,pole half length,102.1,0.0
+seg_stim,20,pole double length,201.4,0.0
+seg_stim,20,pole mass x3,164.15,0.0
+seg_stim,20,motor 25% weaker,160.65,0.0
+seg_stim,20,10% of neurons lost,72.65,0.0
+seg_stim,20,25% of neurons lost,26.775,0.0
+seg_stim,20,10 min rest,14.45,0.0
+seg_stim,20,45 min rest,11.1,0.0
+seg_stim,21,baseline,157.375,0.0
+seg_stim,21,pole half length,64.125,0.0
+seg_stim,21,pole double length,179.25,0.0
+seg_stim,21,pole mass x3,143.45,0.0
+seg_stim,21,motor 25% weaker,145.175,0.0
+seg_stim,21,10% of neurons lost,128.525,0.0
+seg_stim,21,25% of neurons lost,43.95,0.0
+seg_stim,21,10 min rest,30.75,0.0
+seg_stim,21,45 min rest,13.5,0.0
+seg_stim_soma,10,baseline,23.075,0.0
+seg_stim_soma,10,pole half length,13.825,0.0
+seg_stim_soma,10,pole double length,31.25,0.0
+seg_stim_soma,10,pole mass x3,21.95,0.0
+seg_stim_soma,10,motor 25% weaker,23.825,0.0
+seg_stim_soma,10,10% of neurons lost,13.9,0.0
+seg_stim_soma,10,25% of neurons lost,12.6,0.0
+seg_stim_soma,10,10 min rest,17.65,0.0
+seg_stim_soma,10,45 min rest,18.475,0.0
+seg_stim_soma,11,baseline,21.475,0.0
+seg_stim_soma,11,pole half length,15.075,0.0
+seg_stim_soma,11,pole double length,29.15,0.0
+seg_stim_soma,11,pole mass x3,23.375,0.0
+seg_stim_soma,11,motor 25% weaker,25.575,0.0
+seg_stim_soma,11,10% of neurons lost,18.9,0.0
+seg_stim_soma,11,25% of neurons lost,21.05,0.0
+seg_stim_soma,11,10 min rest,19.95,0.0
+seg_stim_soma,11,45 min rest,15.925,0.0
+seg_stim_soma,12,baseline,20.8,0.0
+seg_stim_soma,12,pole half length,13.0,0.0
+seg_stim_soma,12,pole double length,27.775,0.0
+seg_stim_soma,12,pole mass x3,20.0,0.0
+seg_stim_soma,12,motor 25% weaker,22.2,0.0
+seg_stim_soma,12,10% of neurons lost,19.0,0.0
+seg_stim_soma,12,25% of neurons lost,22.775,0.0
+seg_stim_soma,12,10 min rest,22.125,0.0
+seg_stim_soma,12,45 min rest,19.25,0.0
+seg_stim_soma,13,baseline,24.15,0.0
+seg_stim_soma,13,pole half length,14.85,0.0
+seg_stim_soma,13,pole double length,38.475,0.0
+seg_stim_soma,13,pole mass x3,21.075,0.0
+seg_stim_soma,13,motor 25% weaker,26.35,0.0
+seg_stim_soma,13,10% of neurons lost,22.45,0.0
+seg_stim_soma,13,25% of neurons lost,21.8,0.0
+seg_stim_soma,13,10 min rest,23.525,0.0
+seg_stim_soma,13,45 min rest,23.25,0.0
+seg_stim_soma,14,baseline,22.175,0.0
+seg_stim_soma,14,pole half length,14.175,0.0
+seg_stim_soma,14,pole double length,33.575,0.0
+seg_stim_soma,14,pole mass x3,24.2,0.0
+seg_stim_soma,14,motor 25% weaker,24.65,0.0
+seg_stim_soma,14,10% of neurons lost,20.95,0.0
+seg_stim_soma,14,25% of neurons lost,18.825,0.0
+seg_stim_soma,14,10 min rest,21.75,0.0
+seg_stim_soma,14,45 min rest,20.125,0.0
+seg_stim_soma,15,baseline,21.6,0.0
+seg_stim_soma,15,pole half length,16.325,0.0
+seg_stim_soma,15,pole double length,31.875,0.0
+seg_stim_soma,15,pole mass x3,20.125,0.0
+seg_stim_soma,15,motor 25% weaker,22.475,0.0
+seg_stim_soma,15,10% of neurons lost,22.35,0.0
+seg_stim_soma,15,25% of neurons lost,20.25,0.0
+seg_stim_soma,15,10 min rest,21.7,0.0
+seg_stim_soma,15,45 min rest,21.225,0.0
+seg_stim_soma,16,baseline,22.95,0.0
+seg_stim_soma,16,pole half length,16.7,0.0
+seg_stim_soma,16,pole double length,33.725,0.0
+seg_stim_soma,16,pole mass x3,23.2,0.0
+seg_stim_soma,16,motor 25% weaker,28.15,0.0
+seg_stim_soma,16,10% of neurons lost,20.0,0.0
+seg_stim_soma,16,25% of neurons lost,16.9,0.0
+seg_stim_soma,16,10 min rest,21.225,0.0
+seg_stim_soma,16,45 min rest,15.8,0.0
+seg_stim_soma,17,baseline,21.85,0.0
+seg_stim_soma,17,pole half length,15.45,0.0
+seg_stim_soma,17,pole double length,34.35,0.0
+seg_stim_soma,17,pole mass x3,23.525,0.0
+seg_stim_soma,17,motor 25% weaker,25.725,0.0
+seg_stim_soma,17,10% of neurons lost,18.9,0.0
+seg_stim_soma,17,25% of neurons lost,18.7,0.0
+seg_stim_soma,17,10 min rest,22.85,0.0
+seg_stim_soma,17,45 min rest,23.35,0.0
+seg_stim_soma,18,baseline,22.475,0.0
+seg_stim_soma,18,pole half length,13.95,0.0
+seg_stim_soma,18,pole double length,33.0,0.0
+seg_stim_soma,18,pole mass x3,21.075,0.0
+seg_stim_soma,18,motor 25% weaker,24.875,0.0
+seg_stim_soma,18,10% of neurons lost,24.875,0.0
+seg_stim_soma,18,25% of neurons lost,23.275,0.0
+seg_stim_soma,18,10 min rest,23.9,0.0
+seg_stim_soma,18,45 min rest,22.675,0.0
+seg_stim_soma,19,baseline,20.125,0.0
+seg_stim_soma,19,pole half length,13.7,0.0
+seg_stim_soma,19,pole double length,32.275,0.0
+seg_stim_soma,19,pole mass x3,21.8,0.0
+seg_stim_soma,19,motor 25% weaker,22.75,0.0
+seg_stim_soma,19,10% of neurons lost,17.25,0.0
+seg_stim_soma,19,25% of neurons lost,20.25,0.0
+seg_stim_soma,19,10 min rest,20.55,0.0
+seg_stim_soma,19,45 min rest,23.35,0.0
+seg_stim_soma,20,baseline,24.975,0.0
+seg_stim_soma,20,pole half length,13.9,0.0
+seg_stim_soma,20,pole double length,29.225,0.0
+seg_stim_soma,20,pole mass x3,21.325,0.0
+seg_stim_soma,20,motor 25% weaker,23.275,0.0
+seg_stim_soma,20,10% of neurons lost,18.8,0.0
+seg_stim_soma,20,25% of neurons lost,19.525,0.0
+seg_stim_soma,20,10 min rest,19.5,0.0
+seg_stim_soma,20,45 min rest,18.025,0.0
+seg_stim_soma,21,baseline,20.325,0.0
+seg_stim_soma,21,pole half length,13.9,0.0
+seg_stim_soma,21,pole double length,33.05,0.0
+seg_stim_soma,21,pole mass x3,21.225,0.0
+seg_stim_soma,21,motor 25% weaker,24.8,0.0
+seg_stim_soma,21,10% of neurons lost,19.525,0.0
+seg_stim_soma,21,25% of neurons lost,18.225,0.0
+seg_stim_soma,21,10 min rest,18.575,0.0
+seg_stim_soma,21,45 min rest,18.425,0.0

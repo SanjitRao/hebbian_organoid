@@ -1,0 +1,99 @@
+\section{Results}
+
+\subsection{Feedback trains the culture, and its timing is essential}
+All twelve cultures improved with feedback (Fig.~\ref{fig:learning}, left). Mean time balanced rose from $21\pm6$ steps before training to $316\pm106$ after it (mean $\pm$ standard deviation across seeds; Table~\ref{tab:results}). Cultures that received the same training signal shuffled in time did not improve ($26\pm7$ steps). Since shuffling preserves the distribution of the signal, learning depends on when the signal arrives and not merely on its presence.
+
+Two simpler signals also failed. With a constant signal, Hebbian plasticity drove firing to about 80\,Hz in every culture and performance fell below the untrained level. The bare failure signal did the same to performance ($13\pm3$ steps) without raising firing. That signal is only ever negative, so it can weaken recent activity patterns but never reinforce good ones.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/learning.pdf}
+  \caption{Performance during training of the basic model, measured with learning and exploration off. Thin lines are individual cultures, thick lines their mean ($n=12$ seeds).}
+  \label{fig:learning}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\caption{Basic model: performance after training (mean $\pm$ standard deviation, $n=12$ seeds). ``Full episodes'' is the share of test episodes that reached 500 steps. Rate is the mean excitatory firing rate. $p$ values compare each row with the full model and are Holm-adjusted.}
+\label{tab:results}
+\input{table_results}
+\end{table}
+
+\subsection{The Hebbian rule matters more than the critic's horizon}
+With settings of their own, the covariance rule learned weakly ($77\pm64$ steps) and pair STDP barely at all ($27\pm7$). The covariance rule improved in all twelve cultures but exceeded 150 steps in only one. Both stayed far below the full model under the same feedback.
+
+Adding a critic with a longer horizon was intended to teach the cultures to control the slow drift of the cart. Its benefit was not established: cultures trained with the short-horizon critic alone reached $273\pm126$ steps, a difference of 43 (95\% confidence interval $-23$ to 109). Learning did look steadier with both critics. No culture ended below 70\% of its own best checkpoint, against three of twelve with the short horizon, but we did not plan this comparison.
+
+\subsection{Partial electrode coverage may carry a cost}
+Cultures in which each electrode reached a random quarter of the neurons learned well ($217\pm108$ steps) but scored 99 steps below those with full coverage (95\% confidence interval 0 to 198). The difference did not survive correction for multiple comparisons (Table~\ref{tab:results}). Their mean peaked halfway through training and then declined, and eight of the twelve ended below 70\% of their best checkpoint.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.85\linewidth]{figures/conditions.pdf}
+  \caption{Performance after training in every condition. Dots are cultures, bars are means. The two panels use different tissue layouts.}
+  \label{fig:conditions}
+\end{figure}
+
+\subsection{What the cultures learned, and what they did not}
+Before training, force bore no consistent relation to pole angle. After training, every culture pushed toward the side on which the pole leaned (Fig.~\ref{fig:policy}). In a linear regression of force on the four state variables, the mean coefficient of pole angle rose from 13 to 91\,N/rad and was positive in all twelve cultures.
+
+The manner of failure changed accordingly. Before training every test episode ended with the pole falling. After training 6\% ended that way, 75\% ended with the cart reaching the edge of the track and 19\% lasted the full 10\,s. Cart drift therefore remains the main failure, with two critics (75\%) as with one (74\%). The regression suggests why. A linear controller that balances the pole and also re-centres the cart must push in the direction in which the cart is moving, tilting the pole back toward the centre. In all twelve cultures the coefficient of cart velocity had the opposite sign (mean $-4.0$\,N\,s/m). Because the state variables are correlated in closed loop, these coefficients describe the learned behaviour and are not direct measurements of the underlying control law.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.85\linewidth]{figures/policy.pdf}
+  \caption{Mean force as a function of pole angle in the basic model. Thin lines are cultures, thick lines their mean, shown where at least three cultures visited the angle. A controller that keeps the pole up pushes in the direction of the lean (lower left to upper right).}
+  \label{fig:policy}
+\end{figure}
+
+\subsection{Feedback can be delivered by stimulation}
+In the segregated tissue the training signal entered only as stimulation of the feedback neurons. These cultures learned, from $24\pm2$ to $149\pm58$ steps (Fig.~\ref{fig:learningseg}, Table~\ref{tab:seg}). The same tissue with a broadcast signal reached $136\pm68$. The difference of 13 steps (95\% confidence interval $-29$ to 55) was not significant, and each method did better on six of the twelve seeds. The experiment can therefore exclude a large disadvantage of stimulation but not a modest difference in either direction.
+
+Two controls show what stimulation must provide. When the stimulation was shuffled in time, no culture learned ($24\pm7$ steps). When the same stimulation reached cell bodies alone, with no dendrites to read it as a third factor, none learned either ($21\pm2$). We tried only five settings of that variant, so this does not prove that it cannot learn.
+
+Dividing the tissue had a price. Both segregated versions scored less than half as much as the basic model, whichever way feedback arrived. The trained cultures also failed differently: 69\% of episodes still ended with the pole falling. Several things differ between the layouts, including the size of the motor pools, the indirect path from sensory to motor neurons and the learning rate, and we did not separate their effects.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/learning_seg.pdf}
+  \caption{Performance during training of the segregated tissue ($n=12$ seeds), by how feedback was delivered. Lines as in Fig.~\ref{fig:learning}.}
+  \label{fig:learningseg}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\caption{Segregated tissue: performance after training. Columns as in Table~\ref{tab:results}; $p$ values compare each row with stimulation via dendrites.}
+\label{tab:seg}
+\input{table_seg}
+\end{table}
+
+\subsection{Robustness and retention}
+Figure~\ref{fig:stress} shows the trained cultures under changed conditions, with no further training. The basic model was insensitive to the changes we made to the pole and the motor: no mean fell by more than 12\%, and none of these changes was significant. Silencing 25\% of excitatory neurons halved performance, from 316 to 160 steps. The segregated cultures were more fragile. A half-length pole reduced their performance from 160 to 96 steps, and losing 25\% of neurons reduced it to 50.
+
+The two models differed most in memory. After 10 minutes of rest the basic model still balanced for 254 steps, a loss that was not significant, and after 45 minutes for 174 (adjusted $p=0.008$). The stimulation-trained cultures fell to 21 steps after only 10 minutes, the untrained level.
+
+The follow-up test located the cause. With the third factor held at zero during the same rest, performance was 139 steps, against 160 without rest. So homeostasis and spontaneous activity alone erase little. What erased learning was the feedback pathway itself. With its electrode silent, the feedback neurons fired irregularly on their own, and their spikes changed synapses as a real training signal would. In three cultures we examined, they fired at about 3.5\,Hz, and the third factor $\mu_i$ fluctuated about five times as much as it did under steady neutral stimulation, when they fired at about 27\,Hz. Holding the feedback electrode at its neutral rate during rest was nearly as protective (136 steps). Neither loss was significant after adjustment ($p=0.23$ for both), while unprotected rest was catastrophic in all twelve cultures (adjusted $p=0.001$).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.95\linewidth]{figures/stress.pdf}
+  \caption{Performance of trained cultures under changed conditions, with learning off during testing. Dots are cultures, bars are means, and the dotted line marks the unchanged condition.}
+  \label{fig:stress}
+\end{figure}
+
+\section{Discussion}
+A recurrent spiking culture with a fixed decoder learned to keep a pole upright about fifteen times longer than before training. Since neither the electrodes nor the decoder changed, the improvement arose from plasticity inside the culture, and the shuffled control shows that it required a training signal aligned in time with behaviour.
+
+The training signal need not be a diffuse neuromodulator. Stimulating a separate group of neurons, whose spikes reached the dendrites of the others, trained the same tissue about as well as a broadcast. This matters for experiments because an electrode array can stimulate neurons but has no direct way of broadcasting a scalar to synapses. The result depends on an assumption that such experiments would need to test: that input to the dendrites, separate from input to the cell body, sets the sign of plasticity.
+
+Spike-borne feedback brought a weakness that a broadcast signal lacks. A silent neuromodulator teaches nothing, but feedback neurons are never quite silent, and what they say when no one is training them is noise. If living tissue learns through a similar pathway, the model predicts that unstimulated rest would erode training and that neutral stimulation of the feedback electrode would protect it. Both can be tested.
+
+The cultures did not solve the task. They learned the fast reflex, correcting the lean of the pole, but in most episodes not the slow requirement of keeping the cart on the track. Giving the critic a longer horizon did not change this, so the horizon of the critic is probably not the only obstacle. The eligibility trace lasts 50\,ms, whereas the cart drifts over several seconds. A slower trace is not a simple remedy: in pilot simulations with an earlier version of the model, long traces combined with slow exploration produced weight changes that opposed those of a known good controller. Correcting drift also requires pushing the cart briefly in the wrong direction, which conflicts with the reflex learned first.
+
+In cortical organoids trained on the same task, training signals chosen by artificial reinforcement learning outperformed random signals or none in most organoids \citep{robbins2026}. Our shuffled control agrees in kind, but the model is not fitted to those data and cannot show that organoids learn by this mechanism.
+
+\paragraph{Limitations.}
+The critic is conventional software with access to the full cart-pole state, so part of the competence of the system lies outside the tissue, although the critic never specifies an action. The gate that slows learning as performance rises is global even when feedback is stimulated. The learning rule assumes that a neuron can separate exploratory input from its other input, and the exploration is shared across each motor pool, which supplies structure that real tissue may not have. Dendrites are represented only by the drive they receive, without dendritic spikes or bursts. Inhibitory synapses are fixed, synapses are current-based, there are no conduction delays, and the network is much smaller than an organoid. The alternative rules were tuned over three settings each, fewer than the full model, which still favours it. Twelve seeds support the large effects reported here but leave moderate ones, including those of electrode coverage and the critic's horizon, unresolved.
+
+\section*{Code}
+All results are produced by \texttt{scripts/run\_experiments.py}, \texttt{scripts/stress\_test.py}, \texttt{scripts/rest\_test.py} and \texttt{scripts/analyze.py} in the project repository.

@@ -1,0 +1,15 @@
+\begin{tabular}{lrrrr}
+\toprule
+Condition & Steps balanced & Full episodes & Rate (Hz) & Adjusted $p$ \\
+\midrule
+Untrained & $21 \pm 6$ & 0\% & 13.0 & $<0.01$ \\
+Full model (broadcast) & $316 \pm 106$ & 18\% & 16.4 & -- \\
+Shuffled feedback & $26 \pm 7$ & 0\% & 17.1 & $<0.01$ \\
+Short-horizon critic only & $273 \pm 126$ & 15\% & 16.8 & 0.18 \\
+25\% electrode coverage & $217 \pm 108$ & 8\% & 18.0 & 0.10 \\
+Constant signal & $13 \pm 5$ & 0\% & 81.7 & $<0.01$ \\
+Failure signal only & $13 \pm 3$ & 0\% & 15.3 & $<0.01$ \\
+Covariance rule & $77 \pm 64$ & 0\% & 15.3 & $<0.01$ \\
+Pair STDP rule & $27 \pm 7$ & 0\% & 15.3 & $<0.01$ \\
+\bottomrule
+\end{tabular}
