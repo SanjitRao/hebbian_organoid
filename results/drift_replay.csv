@@ -1,0 +1,193 @@
+condition,seed,stage,input,slope_N_per_range
+feedback,10,untrained,cart position,0.57
+feedback,10,untrained,cart velocity,3.058
+feedback,10,untrained,pole angle,1.719
+feedback,10,untrained,pole angular velocity,0.269
+feedback,10,trained,cart position,0.273
+feedback,10,trained,cart velocity,-0.222
+feedback,10,trained,pole angle,8.055
+feedback,10,trained,pole angular velocity,12.188
+feedback,11,untrained,cart position,3.078
+feedback,11,untrained,cart velocity,-4.993
+feedback,11,untrained,pole angle,0.155
+feedback,11,untrained,pole angular velocity,-0.449
+feedback,11,trained,cart position,3.894
+feedback,11,trained,cart velocity,-7.549
+feedback,11,trained,pole angle,8.596
+feedback,11,trained,pole angular velocity,6.588
+feedback,12,untrained,cart position,1.39
+feedback,12,untrained,cart velocity,0.628
+feedback,12,untrained,pole angle,-1.295
+feedback,12,untrained,pole angular velocity,0.201
+feedback,12,trained,cart position,0.628
+feedback,12,trained,cart velocity,-3.685
+feedback,12,trained,pole angle,6.926
+feedback,12,trained,pole angular velocity,9.351
+feedback,13,untrained,cart position,0.623
+feedback,13,untrained,cart velocity,-0.793
+feedback,13,untrained,pole angle,1.598
+feedback,13,untrained,pole angular velocity,-1.517
+feedback,13,trained,cart position,0.397
+feedback,13,trained,cart velocity,-3.651
+feedback,13,trained,pole angle,7.265
+feedback,13,trained,pole angular velocity,6.867
+feedback,14,untrained,cart position,0.379
+feedback,14,untrained,cart velocity,-0.668
+feedback,14,untrained,pole angle,-2.123
+feedback,14,untrained,pole angular velocity,-1.137
+feedback,14,trained,cart position,1.883
+feedback,14,trained,cart velocity,-6.994
+feedback,14,trained,pole angle,8.971
+feedback,14,trained,pole angular velocity,5.893
+feedback,15,untrained,cart position,0.453
+feedback,15,untrained,cart velocity,-1.076
+feedback,15,untrained,pole angle,0.524
+feedback,15,untrained,pole angular velocity,-1.276
+feedback,15,trained,cart position,0.71
+feedback,15,trained,cart velocity,-2.2
+feedback,15,trained,pole angle,8.262
+feedback,15,trained,pole angular velocity,7.173
+feedback,16,untrained,cart position,-1.328
+feedback,16,untrained,cart velocity,0.666
+feedback,16,untrained,pole angle,-0.288
+feedback,16,untrained,pole angular velocity,-1.461
+feedback,16,trained,cart position,2.639
+feedback,16,trained,cart velocity,-1.257
+feedback,16,trained,pole angle,6.072
+feedback,16,trained,pole angular velocity,10.477
+feedback,17,untrained,cart position,-1.527
+feedback,17,untrained,cart velocity,0.598
+feedback,17,untrained,pole angle,0.762
+feedback,17,untrained,pole angular velocity,-1.816
+feedback,17,trained,cart position,1.892
+feedback,17,trained,cart velocity,-5.56
+feedback,17,trained,pole angle,7.986
+feedback,17,trained,pole angular velocity,6.907
+feedback,18,untrained,cart position,1.988
+feedback,18,untrained,cart velocity,0.136
+feedback,18,untrained,pole angle,1.426
+feedback,18,untrained,pole angular velocity,-0.237
+feedback,18,trained,cart position,2.737
+feedback,18,trained,cart velocity,-2.55
+feedback,18,trained,pole angle,10.114
+feedback,18,trained,pole angular velocity,9.109
+feedback,19,untrained,cart position,1.547
+feedback,19,untrained,cart velocity,0.737
+feedback,19,untrained,pole angle,0.916
+feedback,19,untrained,pole angular velocity,0.144
+feedback,19,trained,cart position,3.16
+feedback,19,trained,cart velocity,-4.877
+feedback,19,trained,pole angle,9.55
+feedback,19,trained,pole angular velocity,8.244
+feedback,20,untrained,cart position,-1.24
+feedback,20,untrained,cart velocity,-0.361
+feedback,20,untrained,pole angle,0.959
+feedback,20,untrained,pole angular velocity,-3.901
+feedback,20,trained,cart position,-0.956
+feedback,20,trained,cart velocity,-3.217
+feedback,20,trained,pole angle,5.97
+feedback,20,trained,pole angular velocity,8.775
+feedback,21,untrained,cart position,-0.905
+feedback,21,untrained,cart velocity,0.256
+feedback,21,untrained,pole angle,-1.482
+feedback,21,untrained,pole angular velocity,0.311
+feedback,21,trained,cart position,2.611
+feedback,21,trained,cart velocity,-5.614
+feedback,21,trained,pole angle,8.154
+feedback,21,trained,pole angular velocity,6.451
+seg_stim,10,untrained,cart position,0.784
+seg_stim,10,untrained,cart velocity,-0.047
+seg_stim,10,untrained,pole angle,0.58
+seg_stim,10,untrained,pole angular velocity,0.958
+seg_stim,10,trained,cart position,-0.607
+seg_stim,10,trained,cart velocity,-1.421
+seg_stim,10,trained,pole angle,5.21
+seg_stim,10,trained,pole angular velocity,8.357
+seg_stim,11,untrained,cart position,-0.287
+seg_stim,11,untrained,cart velocity,0.964
+seg_stim,11,untrained,pole angle,0.233
+seg_stim,11,untrained,pole angular velocity,-1.058
+seg_stim,11,trained,cart position,0.638
+seg_stim,11,trained,cart velocity,-4.566
+seg_stim,11,trained,pole angle,4.501
+seg_stim,11,trained,pole angular velocity,3.147
+seg_stim,12,untrained,cart position,0.411
+seg_stim,12,untrained,cart velocity,0.327
+seg_stim,12,untrained,pole angle,-0.991
+seg_stim,12,untrained,pole angular velocity,-0.308
+seg_stim,12,trained,cart position,-1.308
+seg_stim,12,trained,cart velocity,-3.644
+seg_stim,12,trained,pole angle,4.204
+seg_stim,12,trained,pole angular velocity,6.377
+seg_stim,13,untrained,cart position,0.171
+seg_stim,13,untrained,cart velocity,0.993
+seg_stim,13,untrained,pole angle,0.808
+seg_stim,13,untrained,pole angular velocity,0.267
+seg_stim,13,trained,cart position,0.094
+seg_stim,13,trained,cart velocity,-1.926
+seg_stim,13,trained,pole angle,2.261
+seg_stim,13,trained,pole angular velocity,3.33
+seg_stim,14,untrained,cart position,-1.82
+seg_stim,14,untrained,cart velocity,0.447
+seg_stim,14,untrained,pole angle,-0.486
+seg_stim,14,untrained,pole angular velocity,-1.491
+seg_stim,14,trained,cart position,2.079
+seg_stim,14,trained,cart velocity,-4.311
+seg_stim,14,trained,pole angle,7.559
+seg_stim,14,trained,pole angular velocity,4.422
+seg_stim,15,untrained,cart position,1.277
+seg_stim,15,untrained,cart velocity,-0.21
+seg_stim,15,untrained,pole angle,-1.483
+seg_stim,15,untrained,pole angular velocity,-0.839
+seg_stim,15,trained,cart position,0.724
+seg_stim,15,trained,cart velocity,-1.694
+seg_stim,15,trained,pole angle,5.152
+seg_stim,15,trained,pole angular velocity,7.32
+seg_stim,16,untrained,cart position,1.376
+seg_stim,16,untrained,cart velocity,0.565
+seg_stim,16,untrained,pole angle,0.874
+seg_stim,16,untrained,pole angular velocity,-0.586
+seg_stim,16,trained,cart position,1.995
+seg_stim,16,trained,cart velocity,-1.753
+seg_stim,16,trained,pole angle,5.754
+seg_stim,16,trained,pole angular velocity,5.453
+seg_stim,17,untrained,cart position,1.143
+seg_stim,17,untrained,cart velocity,-0.066
+seg_stim,17,untrained,pole angle,0.067
+seg_stim,17,untrained,pole angular velocity,-1.39
+seg_stim,17,trained,cart position,0.607
+seg_stim,17,trained,cart velocity,-3.324
+seg_stim,17,trained,pole angle,5.347
+seg_stim,17,trained,pole angular velocity,3.47
+seg_stim,18,untrained,cart position,0.499
+seg_stim,18,untrained,cart velocity,-1.163
+seg_stim,18,untrained,pole angle,0.245
+seg_stim,18,untrained,pole angular velocity,0.157
+seg_stim,18,trained,cart position,1.045
+seg_stim,18,trained,cart velocity,-2.644
+seg_stim,18,trained,pole angle,4.197
+seg_stim,18,trained,pole angular velocity,6.0
+seg_stim,19,untrained,cart position,-0.163
+seg_stim,19,untrained,cart velocity,-0.042
+seg_stim,19,untrained,pole angle,-0.569
+seg_stim,19,untrained,pole angular velocity,-0.785
+seg_stim,19,trained,cart position,2.378
+seg_stim,19,trained,cart velocity,-3.89
+seg_stim,19,trained,pole angle,5.379
+seg_stim,19,trained,pole angular velocity,4.437
+seg_stim,20,untrained,cart position,0.187
+seg_stim,20,untrained,cart velocity,1.752
+seg_stim,20,untrained,pole angle,-1.588
+seg_stim,20,untrained,pole angular velocity,-0.113
+seg_stim,20,trained,cart position,-0.029
+seg_stim,20,trained,cart velocity,-1.16
+seg_stim,20,trained,pole angle,2.499
+seg_stim,20,trained,pole angular velocity,7.057
+seg_stim,21,untrained,cart position,-0.983
+seg_stim,21,untrained,cart velocity,0.05
+seg_stim,21,untrained,pole angle,0.839
+seg_stim,21,untrained,pole angular velocity,-0.052
+seg_stim,21,trained,cart position,2.105
+seg_stim,21,trained,cart velocity,-5.704
+seg_stim,21,trained,pole angle,5.719
+seg_stim,21,trained,pole angular velocity,3.205

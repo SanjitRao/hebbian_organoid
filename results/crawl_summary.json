@@ -1,0 +1,209 @@
+{
+ "cartpole": {
+  "unchanged": {
+   "n": 12,
+   "score": 270.85624999999993,
+   "rate": 16.229452002399803,
+   "full": 0.13055555555555556,
+   "rail": 0.7152777777777778,
+   "pole": 0.15416666666666667,
+   "slope": {
+    "cart position": 2.0619166666666664,
+    "cart velocity": -3.639333333333333,
+    "pole angle": 8.631499999999999,
+    "pole angular velocity": 8.764416666666667
+   }
+  },
+  "drift": {
+   "n": 12,
+   "score": 301.43958333333336,
+   "rate": 17.890589121609153,
+   "full": 0.1986111111111111,
+   "rail": 0.7111111111111111,
+   "pole": 0.09027777777777778,
+   "slope": {
+    "cart position": 2.0654166666666662,
+    "cart velocity": -3.004583333333333,
+    "pole angle": 8.961416666666667,
+    "pole angular velocity": 8.756416666666667
+   }
+  },
+  "memory": {
+   "n": 12,
+   "score": 268.65833333333336,
+   "rate": 16.004020759151157,
+   "full": 0.10555555555555556,
+   "rail": 0.6555555555555556,
+   "pole": 0.2388888888888889,
+   "slope": {
+    "cart position": 2.0423333333333336,
+    "cart velocity": -3.4607499999999995,
+    "pole angle": 10.250166666666667,
+    "pole angular velocity": 8.82
+   }
+  },
+  "both": {
+   "n": 12,
+   "score": 312.83750000000003,
+   "rate": 16.88465543188416,
+   "full": 0.2263888888888889,
+   "rail": 0.6416666666666667,
+   "pole": 0.13194444444444445,
+   "slope": {
+    "cart position": 2.327,
+    "cart velocity": -2.555916666666667,
+    "pole angle": 10.343416666666666,
+    "pole angular velocity": 9.486916666666668
+   }
+  },
+  "both_yoked": {
+   "n": 12,
+   "score": 20.691666666666666,
+   "rate": 18.761727807268823,
+   "full": 0.0,
+   "rail": 0.0,
+   "pole": 1.0,
+   "slope": {
+    "cart position": 0.34366666666666673,
+    "cart velocity": -1.074083333333333,
+    "pole angle": 0.3834166666666667,
+    "pole angular velocity": 0.20616666666666672
+   }
+  }
+ },
+ "pulse_order_long": {
+  "unchanged": {
+   "n": 12,
+   "score": 0.7400000000000001,
+   "rate": 17.10895333881091,
+   "accuracy_by_silence_ms": {
+    "-60": 0.975806451612903,
+    "0": 0.9381313131313133,
+    "100": 0.46367521367521375,
+    "200": 0.49074074074074076
+   }
+  },
+  "memory": {
+   "n": 12,
+   "score": 0.759,
+   "rate": 16.969415499363738,
+   "accuracy_by_silence_ms": {
+    "-60": 0.993727598566308,
+    "0": 0.9713804713804715,
+    "100": 0.4397435897435898,
+    "200": 0.5750487329434698
+   }
+  },
+  "memory_yoked": {
+   "n": 12,
+   "score": 0.43300000000000005,
+   "rate": 17.03801296729949,
+   "accuracy_by_silence_ms": {
+    "-60": 0.3539426523297491,
+    "0": 0.44360269360269355,
+    "100": 0.5008547008547009,
+    "200": 0.4907407407407407
+   }
+  }
+ },
+ "tests": {
+  "cartpole: drift vs unchanged": {
+   "n": 12,
+   "diff": 30.583333333333332,
+   "wins": 9,
+   "p": 0.337890625,
+   "family": "cart drift",
+   "p_holm": 0.7236328125
+  },
+  "cartpole: memory vs unchanged": {
+   "n": 12,
+   "diff": -2.1979166666666643,
+   "wins": 5,
+   "p": 0.9443359375,
+   "family": "cart drift",
+   "p_holm": 0.9443359375
+  },
+  "cartpole: both vs unchanged": {
+   "n": 12,
+   "diff": 41.98125000000001,
+   "wins": 9,
+   "p": 0.2412109375,
+   "family": "cart drift",
+   "p_holm": 0.7236328125
+  },
+  "cartpole: both vs both_yoked": {
+   "n": 12,
+   "diff": 292.14583333333337,
+   "wins": 12,
+   "p": 0.00048828125,
+   "family": "cart drift",
+   "p_holm": 0.001953125
+  },
+  "pulse_order_long: memory vs unchanged": {
+   "n": 12,
+   "diff": 0.019000000000000017,
+   "wins": 9,
+   "p": 0.0166015625,
+   "family": "memory",
+   "p_holm": 0.0166015625
+  },
+  "pulse_order_long: memory vs memory_yoked": {
+   "n": 12,
+   "diff": 0.32599999999999996,
+   "wins": 12,
+   "p": 0.00048828125,
+   "family": "memory",
+   "p_holm": 0.0009765625
+  }
+ },
+ "secondary_unadjusted": {
+  "cart-velocity slope, drift vs unchanged": {
+   "n": 12,
+   "diff": 0.6347499999999999,
+   "wins": 9,
+   "p": 0.05078125
+  },
+  "rail endings, drift vs unchanged": {
+   "n": 12,
+   "diff": -0.004166666666666666,
+   "wins": 5,
+   "p": 0.984375
+  },
+  "cart-velocity slope, both vs unchanged": {
+   "n": 12,
+   "diff": 1.0834166666666667,
+   "wins": 10,
+   "p": 0.00927734375
+  },
+  "rail endings, both vs unchanged": {
+   "n": 12,
+   "diff": -0.07361111111111111,
+   "wins": 3,
+   "p": 0.59765625
+  },
+  "accuracy at -60 ms, memory vs unchanged": {
+   "n": 12,
+   "diff": 0.01792114695340502,
+   "wins": 9,
+   "p": 0.00390625
+  },
+  "accuracy at 0 ms, memory vs unchanged": {
+   "n": 12,
+   "diff": 0.033249158249158244,
+   "wins": 10,
+   "p": 0.0048828125
+  },
+  "accuracy at 100 ms, memory vs unchanged": {
+   "n": 12,
+   "diff": -0.02393162393162394,
+   "wins": 3,
+   "p": 0.05615234375
+  },
+  "accuracy at 200 ms, memory vs unchanged": {
+   "n": 12,
+   "diff": 0.08430799220272905,
+   "wins": 12,
+   "p": 0.00048828125
+  }
+ }
+}

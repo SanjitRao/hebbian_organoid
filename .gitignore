@@ -10,6 +10,7 @@ __pycache__/
 results/runs/*
 results/videos/
 results/v1/
+results/weights/
 results/*.log
 paper/overleaf.zip
 
@@ -22,3 +23,11 @@ results/runs/*/ckpt_*.npz
 !results/runs/feedback_s16/ckpt_0015*.npz
 !results/runs/seg_stim_s10/ckpt_0015*.npz
 !results/runs/seg_stim_yoked_s10/ckpt_0015*.npz
+
+# Task, follow-up and crawl runs: keep settings and scores, drop checkpoints and histories (about 1.2 GB)
+results/tasks/**/ckpt_*.npz
+results/tasks/**/history.csv
+results/tasks_followup/**/ckpt_*.npz
+results/tasks_followup/**/history.csv
+results/crawl/**/ckpt_*.npz
+results/crawl/**/history.csv

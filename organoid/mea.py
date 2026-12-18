@@ -15,9 +15,14 @@ class Stimulator:
     so that the total injected drive is unchanged.
     """
 
-    def __init__(self, cfg, n, rng):
-        self.cfg = cfg
-        self.vars = np.array([0, 1, 2, 3] if cfg.observe == "full" else [0, 2])
+    def __init__(self, cfg, n, rng, scale=STATE_SCALE):
+        self.cfg, self.scale = cfg, np.asarray(scale, float)
+        # With fewer than four inputs, each gets several banks of electrodes at different places;
+        # pulse amplitude is adjusted so that the total drive does not depend on the number of inputs.
+        self.vars = np.arange(len(self.scale)) if cfg.observe == "full" else np.array([0, 2])
+        banks = max(1, 4 // len(self.scale))
+        self.vars = np.tile(self.vars, banks)
+        gain = cfg.stim_gain * (4.0 / (len(self.scale) * banks))
         k = cfg.electrodes_per_var
         self.centers = np.linspace(-1, 1, k)
         self.width = cfg.tuning_width * 2.0 / (k - 1)
@@ -29,7 +34,7 @@ class Stimulator:
         self.pos = rng.random((n, 2))
         d = np.linalg.norm(self.pos[:, None] - self.sites[None], axis=-1)
         field = 1.0 / (1.0 + (d / cfg.field_radius) ** 2)
-        amp = cfg.stim_gain * field * rng.gamma(4.0, 0.25, d.shape)
+        amp = gain * field * rng.gamma(4.0, 0.25, d.shape)
         mask = rng.random(d.shape) < cfg.coverage
         Win = amp * mask / cfg.coverage
         if cfg.layout == "segregated":
@@ -53,21 +58,30 @@ class Stimulator:
         return np.append(r, c.fb_rate * np.clip(1.0 + c.fb_gain * signal, 0.0, 2.0))
 
     def rates(self, state):
-        s = np.clip(state[self.vars] / STATE_SCALE[self.vars], -1, 1)
+        s = np.clip(state[self.vars] / self.scale[self.vars], -1, 1)
         act = np.exp(-0.5 * ((s[:, None] - self.centers) / self.width) ** 2)
         return (act * self.cfg.stim_rate).ravel()
 
 
 class Readout:
-    """Fixed push-pull decoder: force = F_max * clip(gain * (rate_right - rate_left))."""
+    """Fixed push-pull decoder: force = F_max * clip(gain * (rate_right - rate_left)).
 
-    def __init__(self, cfg, rng):
+    With several outputs, each has its own pair of pools (rows of `right` and `left`).
+    """
+
+    def __init__(self, cfg, rng, n_out=1):
         first = cfg.n_feedback + cfg.n_sensory if cfg.layout == "segregated" else 0
-        half = min(cfg.n_motor, (cfg.n_exc - first) // 2)
-        idx = first + rng.permutation(cfg.n_exc - first)[: 2 * half]
-        self.right, self.left = idx[:half], idx[half:]
+        half = min(cfg.n_motor, (cfg.n_exc - first) // (2 * n_out))
+        if half < 5:
+            raise ValueError(f"{n_out} outputs leave fewer than 5 neurons in each motor pool")
+        idx = first + rng.permutation(cfg.n_exc - first)[: 2 * half * n_out]
+        self.right, self.left = idx[:half * n_out], idx[half * n_out:]
+        if n_out > 1:
+            self.right, self.left = self.right.reshape(n_out, half), self.left.reshape(n_out, half)
         self.gain, self.fmax = cfg.readout_gain, cfg.force_max
 
     def force(self, r_out):
-        d = r_out[self.right].mean() - r_out[self.left].mean()
+        d = r_out[self.right].mean(-1) - r_out[self.left].mean(-1)
+        if self.right.ndim > 1:
+            return self.fmax * np.clip(self.gain * d, -1, 1)
         return self.fmax * float(np.clip(self.gain * d, -1, 1))

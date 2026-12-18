@@ -5,9 +5,11 @@ import numpy as np
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import organoid
 from organoid import Config, Experiment
 from organoid.cartpole import CartPole
 from organoid.runs import load_run, train_run
+from organoid.tasks import SETTINGS, TASKS, TimeSeries
 from organoid.trainer import Critic
 
 FAST = Config(seed=1, critic_warmup=0)
@@ -142,3 +144,118 @@ def test_training_signal_is_not_used_directly_when_feedback_is_stimulated():
 def test_saved_culture_still_balances():
     run = Path(__file__).resolve().parent.parent / "results" / "runs" / "feedback_s16"
     assert load_run(run).evaluate(10).mean() > 300
+
+
+# --- the shared task interface ---
+
+@pytest.mark.parametrize("name", ["tracking", "pong", "robot"])
+def test_tasks_are_solvable_and_not_by_doing_nothing(name):
+    score = {}
+    for who, f in (("controller", TASKS[name].controller), ("nothing", lambda s: 0.0)):
+        env, out = TASKS[name](np.random.default_rng(0)), []
+        for _ in range(60):
+            s, done = env.reset(), False
+            assert len(s) == len(env.channels) == len(env.scale)
+            while not done:
+                s, _, _, done = env.advance(float(f(s)))
+            out.append(env.score())
+        score[who] = np.mean(out)
+    assert score["controller"] > 5 * score["nothing"] and score["controller"] > 0.5 * env.score_range[1]
+
+
+@pytest.mark.parametrize("name", ["tracking", "pong", "robot", "pulse_order"])
+def test_every_task_trains_with_the_same_tissue(name):
+    for extra in ({}, dict(layout="segregated", feedback="dendrite")):
+        e = Experiment(Config(task=name, seed=1, **SETTINGS[name]).but(critic_warmup=0, **extra))
+        W0 = e.tissue.W.copy()
+        e.train(3)
+        assert not np.array_equal(W0, e.tissue.W) and e.steps > 0
+        assert np.array_equal(W0[:, e.cfg.n_exc:], e.tissue.W[:, e.cfg.n_exc:])
+
+
+def test_pulse_order_leaves_no_trace_on_the_electrodes_before_a_delayed_answer():
+    e = Experiment(Config(task="pulse_order", **SETTINGS["pulse_order"])).env
+    late = e.X[e.delay >= 0][:, -e.respond:]
+    assert (late == -1).all()
+    assert abs(e.y.mean()) < 1e-9
+
+
+def test_training_never_sees_the_held_out_data():
+    r = np.random.default_rng(0)
+    ts = TimeSeries(r, r.normal(size=(400, 2)), r.normal(size=400), "regress", max_steps=50)
+    for ts.testing in (False, True):
+        for _ in range(200):
+            ts.reset()
+            used = range(ts.i, ts.i + ts.length)
+            assert set(used) <= set(ts.test_idx if ts.testing else ts.train_idx)
+    a = TimeSeries(r, ts.raw["X"], ts.raw["y"], "regress")
+    X2 = ts.raw["X"].copy(); X2[a.test_idx] += 100
+    assert np.array_equal(a.mean, TimeSeries(r, X2, ts.raw["y"], "regress").mean)
+
+
+def test_fit_learns_a_simple_signal_and_survives_saving(tmp_path):
+    t = np.arange(4000) * 0.02
+    X = np.c_[np.sin(3 * t), np.cos(2 * t)]
+    net = organoid.fit(X, 5 + 2 * X[:, 0], steps=15_000, verbose=False)
+    assert net.score() > net.before + 0.2
+    p = net.predict(X[-300:])[:, 0]
+    assert np.corrcoef(p, X[-300:, 0])[0, 1] > 0.6 and abs(p.mean() - 5) < 1.5
+    net.save(tmp_path / "net")
+    again = organoid.load(tmp_path / "net")
+    assert np.array_equal(again.exp.tissue.W, net.exp.tissue.W)
+    assert again.exp.readout.gain == net.exp.readout.gain
+
+
+@pytest.mark.parametrize("shape,labels", [((60, 12, 3), 2), ((60, 12, 1), 4)])
+def test_fit_accepts_labelled_trials(shape, labels):
+    r = np.random.default_rng(0)
+    y = np.array(["abcd"[i % labels] for i in range(shape[0])])
+    net = organoid.fit(r.normal(size=shape), y, steps=300, verbose=False)
+    assert net.exp.env.n_out == (1 if labels == 2 else labels)
+    assert set(net.predict(r.normal(size=(5, *shape[1:])))) <= set(y)
+
+
+def test_fit_explains_bad_input():
+    with pytest.raises(ValueError, match="missing or infinite"):
+        organoid.fit(np.array([1.0, np.nan] * 50), np.ones(100))
+    with pytest.raises(ValueError, match="as many rows"):
+        organoid.fit(np.ones((100, 2)), np.ones(50))
+    with pytest.raises(ValueError, match="either y or forecast"):
+        organoid.fit(np.ones(100))
+
+
+# --- optional tissue properties, all off by default --------------------------------------
+
+def test_slow_synapses_keep_the_charge_per_spike():
+    c = FAST.but(nmda_frac=0.3)
+    f = 1 - np.exp(-c.dt / np.array([c.tau_syn_e, c.tau_nmda]))        # sum of a decaying train = 1/f
+    total = (1 - c.nmda_frac) / f[0] + c.nmda_frac * c.tau_syn_e / c.tau_nmda / f[1]
+    assert total * f[0] == pytest.approx(1, abs=0.05)
+
+
+@pytest.mark.parametrize("change", [dict(nmda_frac=0.3), dict(nmda_frac=0.3, nmda_stim=True), dict(hetero_sd=0.4), dict(slow_adapt_frac=0.5)])
+def test_optional_tissue_runs_learns_and_stays_physiological(change):
+    a, b = Experiment(FAST), Experiment(FAST.but(**change))
+    assert np.array_equal(a.tissue.W, b.tissue.W) and np.array_equal(a.stim.Win, b.stim.Win)
+    W0 = b.tissue.W.copy()
+    b.train(5)
+    _, log = b.episode(learn=False, record=True)
+    assert np.isfinite(b.tissue.V).all() and not np.array_equal(W0, b.tissue.W)
+    assert 2 < log["raster"].mean() * 1000 < 60
+
+
+def test_slow_adaptation_outlasts_fast():
+    t = Experiment(FAST.but(slow_adapt_frac=0.5)).tissue
+    tau = t.tau_w[: t.ne]
+    assert (tau > 900).mean() == pytest.approx(0.5) and (tau == t.cfg.tau_w).mean() == pytest.approx(0.5)
+
+
+def test_both_tissue_loops_agree_when_the_options_are_neutral():
+    a, b = Experiment(FAST), Experiment(FAST)
+    b.tissue.varied = True
+    for e in (a, b):
+        organoid.network.seed_numba(3)
+        rates = e.stim.stim(np.array([1.0, 0.5, 0.05, 0.2]))
+        e.raster = e.tissue.run(rates, e.stim.Win, 100, True)
+    assert np.array_equal(a.raster, b.raster) and a.raster.any()
+    assert np.allclose(a.tissue.V, b.tissue.V) and np.allclose(a.tissue.elig, b.tissue.elig, atol=1e-5)

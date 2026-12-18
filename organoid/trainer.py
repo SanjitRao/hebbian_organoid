@@ -9,10 +9,11 @@ from .cartpole import X_LIM
 from .mea import STATE_SCALE
 
 
-def features(state):
-    s = np.clip(state / STATE_SCALE, -1.5, 1.5)
-    iu = np.triu_indices(4)
-    return np.concatenate([[1.0], s, np.outer(s, s)[iu]])
+def features(state, scale=STATE_SCALE):
+    """A constant, the scaled inputs and their products (squares only, beyond 12 inputs)."""
+    s = np.clip(state / scale, -1.5, 1.5)
+    pairs = np.outer(s, s)[np.triu_indices(len(s))] if len(s) <= 12 else s * s
+    return np.concatenate([[1.0], s, pairs])
 
 
 class Critic:
@@ -22,19 +23,21 @@ class Critic:
     With two discount factors the training signal is the mean of their TD errors.
     """
 
-    def __init__(self, cfg):
-        self.c = cfg
+    def __init__(self, cfg, scale=STATE_SCALE):
+        self.c, self.scale = cfg, np.asarray(scale, float)
         self.gammas = np.array([cfg.gamma] + ([cfg.gamma2] if cfg.gamma2 > 0 else []))
-        self.w = np.zeros((len(self.gammas), 15))
+        self.w = np.zeros((len(self.gammas), len(features(self.scale, self.scale))))
         self.z = np.zeros_like(self.w)
 
     def start(self):
         self.z[:] = 0.0
 
-    def td(self, s, s2, failed, learn=True):
-        f = features(s)
-        v2 = np.zeros(len(self.gammas)) if failed else self.w @ features(s2)
-        reward = -1.0 if failed else self.c.center_reward * (1.0 - (s2[0] / X_LIM) ** 2)
+    def td(self, s, s2, failed, learn=True, reward=None):
+        """`reward` defaults to the cart-pole rule described above."""
+        f = features(s, self.scale)
+        v2 = np.zeros(len(self.gammas)) if failed else self.w @ features(s2, self.scale)
+        if reward is None:
+            reward = -1.0 if failed else self.c.center_reward * (1.0 - (s2[0] / X_LIM) ** 2)
         delta = reward + self.gammas * v2 - self.w @ f
         if learn:
             self.z = (self.gammas * self.c.lam)[:, None] * self.z + f

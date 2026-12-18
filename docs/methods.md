@@ -297,6 +297,56 @@ and 19% last the full 10 s. Ten minutes of unstimulated rest erases learning in 
 (160 → 21 steps) but not if the feedback electrode keeps pulsing at its neutral rate (136) or the third factor is
 blocked (139). See the paper for interpretation and limitations.
 
+## 14. Other tasks and your own data
+
+Every task shares one interface (`organoid/tasks.py`): channels and their full-scale values, `reset()`,
+`advance(u)` and `score()`. The tissue, electrodes, decoder, critic and plasticity rule are the same as
+for cart-pole; per-task settings, tuned on seeds 100-102, are in `SETTINGS`.
+
+| Task | Input channels | Output | Score of one episode |
+|---|---|---|---|
+| Target tracking | target relative to pointer, target velocity, pointer position and velocity | pointer velocity | share of time within 0.15 of the target |
+| Pong | ball relative to paddle, ball velocity, ball distance, paddle position | paddle velocity | returns before the first miss (max 10) |
+| Robot steering | two light sensors (±45°) and two distance sensors (±30°) | turning rate | lights reached in 10 s before a collision |
+| Pulse order | two pulse channels | which pulse came last | correct or not; the pulses overlap or are 0, 40 or 100 ms apart |
+| Your data (`TimeSeries`) | any `X[time, channels]` | `y` per sample, or one label per trial | 1 − error/variance, or accuracy |
+
+`organoid.fit(X, y)` (`organoid/api.py`) trains on any time series in one call. Each sample lasts 20 ms of tissue
+time; the last 25% of the data is held out for scoring.
+
+Results with the same twelve seeds and controls as cart-pole are in `docs/tasks_table.md`. Twelve further seeds
+(22-33) repeat robot steering with stronger homeostasis (`eta_homeo = 1e-3`), where broadcast feedback in
+the divided tissue had driven activity out of range.
+
+## 15. Optional tissue properties ("crawl")
+
+All are off by default, and with them off the simulation is bit-identical to the version above. With any of
+them on, `run_window_varied` replaces `run_window`.
+
+**Slow synapses.** A share $`f`$ (`nmda_frac`) of each recurrent excitatory input decays with
+$`\tau_N = 100`$ ms instead of $`\tau_E`$, scaled so the total charge per spike is unchanged:
+
+```math
+g^E_i \mathrel{+}= (1-f)\,w_{ij},\qquad g^N_i \mathrel{+}= f\,\frac{\tau_E}{\tau_N}\,w_{ij},\qquad
+\tau_N\frac{dg^N_i}{dt}=-g^N_i
+```
+
+With `nmda_stim`, electrode-evoked input is split the same way.
+
+**Varied neurons.** Membrane time constants are log-normal, $`\tau_{m,i}=\tau_m\,e^{\sigma z_i-\sigma^2/2}`$,
+$`z_i\sim N(0,1)`$, clipped to 5-100 ms (`hetero_sd` $`=\sigma`$). A share of excitatory neurons
+(`slow_adapt_frac`) adapts slowly: $`\tau_{w,i}`$ is drawn within ±33% of 1.5 s, with jump `b_slow`. These
+neurons start each episode adapted to the target rate, and their background input is raised by the same amount,
+so their resting rate is unchanged. The constants come from their own random stream (`[seed, 77]`).
+
+**Cart drift.** `gate` sets how much learning slows as performance improves, $`h=(1-\bar P)^{\text{gate}}`$
+(default 2). `center_reward` adds a per-step reward $`c\,(1-(x/X)^2)`$ for staying near the centre of the track.
+
+**How the changes were chosen.** Each was tuned on seeds 100-102 on the task it targets (cart-pole for drift,
+pulse order with silences of 0, 100 and 200 ms for memory). A rule fixed in advance picked the best mean score
+among changes keeping the rate below 25 Hz (`results/crawl_choice.json`). The choices were then tested on seeds
+22-33 with shuffled-feedback controls (`docs/crawl_table.md`).
+
 ## References
 
 1. Barto, Sutton & Anderson (1983). IEEE Trans. Syst. Man Cybern. SMC-13(5):834–846. doi:10.1109/TSMC.1983.6313077

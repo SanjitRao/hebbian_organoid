@@ -1,8 +1,10 @@
 # Hebbian organoid
 
-**Can a simulated brain culture learn to balance a pole using only local Hebbian plasticity?**
+**Can a simulated brain culture learn to control things using only local Hebbian plasticity?**
 
-This project simulates a small neural culture, 400 spiking neurons with all-to-all connections, in closed loop with a cart-pole. Simulated electrodes stimulate the neurons with the state of the cart and pole. A fixed decoder turns their firing into a push on the cart. Neither the electrodes nor the decoder ever learns, so any improvement has to come from synapses changing inside the tissue.
+This project simulates a small neural culture, 400 spiking neurons with all-to-all connections, in closed loop with a task: balancing a pole, tracking a target, playing Pong, steering a robot, or telling which of two pulses came last. Simulated electrodes stimulate the neurons with what the task shows. A fixed decoder turns their firing into an action. Neither the electrodes nor the decoder ever learns, so any improvement has to come from synapses changing inside the tissue.
+
+You can also train it on your own time series with one call: `organoid.fit(X, y)`.
 
 ![The same simulated culture before and after training](docs/media/before_after.gif)
 
@@ -15,6 +17,8 @@ This project simulates a small neural culture, 400 spiking neurons with all-to-a
 3. **Feedback can arrive as electrical stimulation.** A signal delivered by stimulating a separate 25% of the neurons worked about as well as one broadcast to every synapse in the same tissue (149 and 136 steps). Dividing the tissue this way cost more than half the performance of the undivided version.
 4. **Stimulation-trained tissue forgets at rest, and this can largely be prevented.** Ten minutes without stimulation erased what it had learned. Keeping the feedback electrode pulsing at its neutral rate preserved most of it.
 5. **The task is not solved.** Most trained cultures keep the pole up but let the cart drift off the track.
+6. **The same rule learns four other tasks.** With no change to the rule, the tissue learned target tracking, Pong, robot steering and pulse order, and beat shuffled feedback on every one, in both versions of the tissue.
+7. **Memory is short.** The tissue tells which pulse came last almost perfectly when the pulses touch, but at chance once they are 100 ms apart. Small realistic changes to the neurons did not extend this.
 
 This is a simulation. It shows what one set of plasticity rules can do, not how living organoids learn.
 
@@ -133,6 +137,74 @@ Why does the stimulation-trained tissue forget? With the feedback electrode sile
 
 ![Four versions of ten minutes of rest](paper/figures/rest.png)
 
+## Other tasks
+
+![Learning curves on the four other tasks](paper/figures/tasks_learning.png)
+
+| Task | Untrained | Undivided tissue, broadcast feedback | Divided tissue, feedback by stimulation | Hand-written controller |
+|---|---|---|---|---|
+| Target tracking (share of time on target) | 0.11 | 0.73 | **0.83** | 0.98 |
+| Pong (returns before a miss, max 10) | 0.3 | **5.2** | 2.1 | 9.8 |
+| Robot steering (lights reached in 10 s) | 0.2 | **2.0** | 1.5 | 4.2 |
+| Pulse order (share correct) | 0.49 | **0.74** | 0.61 | 1.00 |
+
+Twelve seeds per condition (10-21), 150,000 steps each, settings tuned on seeds 100-102. In both tissues, on every task, real feedback beat the same feedback shuffled in time (Holm-adjusted p ≤ 0.02). The full table, with the constant-signal, raw-reward, covariance and STDP controls, is in [docs/tasks_table.md](docs/tasks_table.md).
+
+| Target tracking | Pong |
+|---|---|
+| ![Tracking before and after training](results/videos_tracking/feedback_s16_before_after.gif) | ![Pong before and after training](results/videos_pong/feedback_s16_before_after.gif) |
+| **Robot steering** | **Pulse order** |
+| ![Robot before and after training](results/videos_robot/feedback_s12_before_after.gif) | ![Pulse order before and after training](results/videos_pulses/feedback_s12_before_after.gif) |
+
+*The median culture of each task, before and after training. More videos, including shuffled-feedback controls and the divided tissue, are in `results/videos_<task>/`.*
+
+What else these runs showed:
+
+- **Stimulation-trained tissue forgets at rest on every control task** (tracking 0.83 → 0.21 after ten minutes), as it did on cart-pole. Broadcast-trained tissue does not, and pulse order is not forgotten by either.
+- **Broadcast feedback in the divided tissue can run away.** On robot steering it drove firing to 41-91 Hz. Twelve further seeds (22-33) with stronger homeostasis brought it back to 16-19 Hz and it then learned (0.43 lights), but stimulation (1.13) and the undivided tissue (1.57) stayed well ahead.
+- **Memory fades within about 40 ms.** Pulse order is answered correctly 94% of the time when the pulses touch, 54% at 40 ms and 49% at 100 ms.
+
+![Accuracy against the silence between the pulses](paper/figures/tasks_memory.png)
+
+## Small steps toward realism ("crawl")
+
+Two problems stood out: the cart drifts, and memory is short. We tried the smallest changes that might help, all off by default ([docs/methods.md §15](docs/methods.md#15-optional-tissue-properties-crawl)):
+
+- **for drift:** learning that slows less as performance improves, and a small reward for staying near the centre of the track;
+- **for memory:** slow synapses, and varied neurons (different membrane time constants, and half the excitatory neurons adapting over about 1.5 s).
+
+A rule fixed in advance picked one change for each on seeds 100-102. Twelve fresh seeds (22-33) then tested them:
+
+![Crawl confirmation results](paper/figures/crawl.png)
+
+| Change | Result | p (Holm) |
+|---|---|---|
+| Drift change on cart-pole | 271 → 301 steps balanced, 9 of 12 seeds better | 0.72 |
+| Both changes on cart-pole | 271 → 313 steps, 9 of 12 seeds better | 0.72 |
+| Memory change on pulse order | 0.740 → 0.759 correct, 9 of 12 seeds better | 0.017 |
+
+- **Drift is not fixed.** Episodes still end at the rail about two-thirds of the time. Trained cultures push the wrong way in response to cart velocity, and the changes only make that smaller (−3.6 → −2.6).
+- **The memory gain is small and comes from short silences.** Accuracy rose at 0 ms (0.94 → 0.97), and at 200 ms (0.49 → 0.58, all 12 seeds) but not at 100 ms (0.46 → 0.44). The 200 ms gain is a flaw in the trials, not memory: each episode begins by holding its first frame for 100 ms, and only in 200 ms trials is that frame already the first pulse, which therefore lasts 160 ms instead of 60. A leading silent frame will fix this in the next round.
+- **Shuffled feedback still teaches nothing** with the changes on (cart-pole 21 steps, pulse order 0.43).
+
+Full numbers: [docs/crawl_table.md](docs/crawl_table.md).
+
+## Train it on your own data
+
+```python
+import numpy as np
+import organoid
+
+t = np.arange(20_000)
+X = np.stack([np.sin(t / 25), np.cos(t / 40)], 1)     # [time, channels], one sample per 20 ms
+y = np.sin(t / 25 + 0.5)                                 # what the organoid should output
+net = organoid.fit(X, y, steps=50_000)                   # or organoid.fit(trials, labels), or fit(series, forecast=5)
+net.report()                                             # held-out score, before and after, against simple baselines
+net.save("my_organoid")
+```
+
+Any setting of [organoid/config.py](organoid/config.py) can be passed to `fit`, and `feedback="stimulation"` uses the divided tissue. To add a closed-loop task, subclass `Task` in [organoid/tasks.py](organoid/tasks.py).
+
 ## Try it
 
 Developed on Python 3.9.
@@ -169,18 +241,36 @@ Train your own, changing any setting in [organoid/config.py](organoid/config.py)
 .venv/bin/python scripts/build_overleaf.py                              # check the paper and zip it for Overleaf
 ```
 
-The runs need about 1 GB of disk space. The measured scores are already included in [results/evals.csv](results/evals.csv), [results/stress.csv](results/stress.csv), [results/rest.csv](results/rest.csv) and [results/summary.json](results/summary.json).
+Other tasks and the crawl changes:
+
+```bash
+.venv/bin/python scripts/run_tasks.py --workers 7           # 432 runs on four tasks: most of a day
+.venv/bin/python scripts/stress_tasks.py --workers 7        # rest, neuron loss and changed physics
+.venv/bin/python scripts/analyze_tasks.py
+.venv/bin/python scripts/run_robot_followup.py --workers 7  # robot steering with stronger homeostasis
+.venv/bin/python scripts/run_crawl.py --workers 7           # 135 runs: tune, choose, confirm
+.venv/bin/python scripts/analyze_crawl.py
+.venv/bin/python scripts/make_task_videos.py                # needs the checkpoints from run_tasks.py
+```
+
+Checkpoints take about 2 GB and are not in the repository. The settings and scores of every run are, along with the summaries: [results/summary.json](results/summary.json), [results/tasks_summary.json](results/tasks_summary.json), [results/crawl_summary.json](results/crawl_summary.json) and the CSV files beside them.
 
 ## Project layout
 
 | Path | Contents |
 |---|---|
-| [organoid/](organoid/) | the model: neurons and plasticity (`network.py`), electrodes and decoder (`mea.py`), critic (`trainer.py`), closed loop (`experiment.py`) |
-| [scripts/](scripts/) | training, experiments, analysis and videos |
-| [tests/](tests/) | automated tests |
-| [docs/methods.md](docs/methods.md) | every equation, why it was chosen, and references |
-| [paper/](paper/) | LaTeX source of the write-up, and the figures |
-| [results/](results/) | measured scores and three trained cultures |
+| [organoid/](organoid/) | the model: neurons and plasticity (`network.py`), electrodes and decoder (`mea.py`), critic (`trainer.py`), closed loop (`experiment.py`), tasks (`tasks.py`, `cartpole.py`), one-call training (`api.py`), settings (`config.py`) |
+| [scripts/](scripts/) | see below |
+| [tests/](tests/) | automated tests (`pytest tests`, about 4 minutes) |
+| [docs/](docs/) | [methods.md](docs/methods.md): every equation, why it was chosen, and references; result tables for the [tasks](docs/tasks_table.md) and the [crawl changes](docs/crawl_table.md) |
+| [paper/](paper/) | LaTeX source of the cart-pole write-up, and all figures |
+| [results/](results/) | measured scores, three trained cultures, and videos (`videos_<task>/`) |
+
+| Scripts | |
+|---|---|
+| Cart-pole | `train.py` (one run), `run_experiments.py`, `stress_test.py`, `rest_test.py`, `analyze.py`, `make_video.py`, `connectivity.py`, `build_overleaf.py` |
+| Other tasks | `tune_tasks.py`, `run_tasks.py`, `stress_tasks.py`, `run_robot_followup.py`, `analyze_tasks.py`, `make_task_videos.py` |
+| Crawl changes | `drift_replay.py` (why the cart drifts), `screen_memory.py` (memory of untrained tissue), `run_crawl.py`, `analyze_crawl.py` |
 
 ## Limitations
 
@@ -189,6 +279,15 @@ The runs need about 1 GB of disk space. The measured scores are already included
 - All neurons in a motor pool share the same random push, which real tissue may not provide.
 - Inhibitory synapses do not learn, and there are no conduction delays or dendritic spikes.
 - The alternative Hebbian rules were tuned less than the main one.
+- Memory lasts under 100 ms, and trained cultures respond to cart velocity with the wrong sign.
+- The robot follow-up was designed after seeing the main robot results, so it is exploratory.
+
+## Next steps
+
+Changes are added a few at a time, each off by default and tested on fresh seeds against shuffled feedback.
+
+- **Walk:** fix the credit given to slowly changing inputs such as cart velocity, which the current eligibility trace forgets within 50 ms; plasticity at inhibitory synapses; short-term synaptic facilitation; per-neuron learning gates.
+- **Run:** conduction delays, sparse distance-dependent wiring, dendritic spikes, several cell types.
 
 ## Related work
 

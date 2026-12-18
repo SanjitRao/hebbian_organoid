@@ -1,0 +1,733 @@
+task,condition,seed,test,score
+tracking,feedback,10,baseline,0.43409999999999993
+tracking,feedback,10,10% of neurons lost,0.5445
+tracking,feedback,10,25% of neurons lost,0.639
+tracking,feedback,10,10 min rest,0.7759500000000001
+tracking,feedback,10,target 1.5x faster,0.39530000000000004
+tracking,feedback,10,motor 25% weaker,0.47325
+tracking,feedback,11,baseline,0.93415
+tracking,feedback,11,10% of neurons lost,0.91235
+tracking,feedback,11,25% of neurons lost,0.7205
+tracking,feedback,11,10 min rest,0.8458500000000001
+tracking,feedback,11,target 1.5x faster,0.8390999999999998
+tracking,feedback,11,motor 25% weaker,0.8971
+tracking,feedback,12,baseline,0.6316
+tracking,feedback,12,10% of neurons lost,0.41615
+tracking,feedback,12,25% of neurons lost,0.6618999999999999
+tracking,feedback,12,10 min rest,0.8706000000000002
+tracking,feedback,12,target 1.5x faster,0.54295
+tracking,feedback,12,motor 25% weaker,0.6466
+tracking,feedback,13,baseline,0.9687000000000001
+tracking,feedback,13,10% of neurons lost,0.9362999999999999
+tracking,feedback,13,25% of neurons lost,0.13340000000000002
+tracking,feedback,13,10 min rest,0.88185
+tracking,feedback,13,target 1.5x faster,0.8628
+tracking,feedback,13,motor 25% weaker,0.93125
+tracking,feedback,14,baseline,0.6255
+tracking,feedback,14,10% of neurons lost,0.65855
+tracking,feedback,14,25% of neurons lost,0.76555
+tracking,feedback,14,10 min rest,0.57745
+tracking,feedback,14,target 1.5x faster,0.5154
+tracking,feedback,14,motor 25% weaker,0.6657
+tracking,feedback,15,baseline,0.6378499999999999
+tracking,feedback,15,10% of neurons lost,0.5496000000000001
+tracking,feedback,15,25% of neurons lost,0.14100000000000001
+tracking,feedback,15,10 min rest,0.6452500000000001
+tracking,feedback,15,target 1.5x faster,0.48885000000000006
+tracking,feedback,15,motor 25% weaker,0.6023
+tracking,feedback,16,baseline,0.69375
+tracking,feedback,16,10% of neurons lost,0.51295
+tracking,feedback,16,25% of neurons lost,0.10695000000000002
+tracking,feedback,16,10 min rest,0.8683500000000001
+tracking,feedback,16,target 1.5x faster,0.65635
+tracking,feedback,16,motor 25% weaker,0.6929
+tracking,feedback,17,baseline,0.9468500000000001
+tracking,feedback,17,10% of neurons lost,0.9063500000000001
+tracking,feedback,17,25% of neurons lost,0.7624
+tracking,feedback,17,10 min rest,0.8901
+tracking,feedback,17,target 1.5x faster,0.86965
+tracking,feedback,17,motor 25% weaker,0.9300499999999999
+tracking,feedback,18,baseline,0.9059999999999999
+tracking,feedback,18,10% of neurons lost,0.8973500000000001
+tracking,feedback,18,25% of neurons lost,0.6971
+tracking,feedback,18,10 min rest,0.77945
+tracking,feedback,18,target 1.5x faster,0.7851999999999999
+tracking,feedback,18,motor 25% weaker,0.8642499999999999
+tracking,feedback,19,baseline,0.7279
+tracking,feedback,19,10% of neurons lost,0.6769499999999999
+tracking,feedback,19,25% of neurons lost,0.4372
+tracking,feedback,19,10 min rest,0.9102499999999999
+tracking,feedback,19,target 1.5x faster,0.6397999999999999
+tracking,feedback,19,motor 25% weaker,0.7543500000000001
+tracking,feedback,20,baseline,0.89885
+tracking,feedback,20,10% of neurons lost,0.8576499999999999
+tracking,feedback,20,25% of neurons lost,0.7425
+tracking,feedback,20,10 min rest,0.87755
+tracking,feedback,20,target 1.5x faster,0.7863
+tracking,feedback,20,motor 25% weaker,0.8750500000000001
+tracking,feedback,21,baseline,0.4464
+tracking,feedback,21,10% of neurons lost,0.36924999999999997
+tracking,feedback,21,25% of neurons lost,0.47639999999999993
+tracking,feedback,21,10 min rest,0.5999
+tracking,feedback,21,target 1.5x faster,0.42334999999999995
+tracking,feedback,21,motor 25% weaker,0.46345000000000003
+tracking,seg_stim,10,baseline,0.8448
+tracking,seg_stim,10,10% of neurons lost,0.7866
+tracking,seg_stim,10,25% of neurons lost,0.62165
+tracking,seg_stim,10,10 min rest,0.05935
+tracking,seg_stim,10,"10 min rest, steady feedback stimulation",0.54805
+tracking,seg_stim,10,target 1.5x faster,0.7137
+tracking,seg_stim,10,motor 25% weaker,0.7754000000000001
+tracking,seg_stim,11,baseline,0.8021
+tracking,seg_stim,11,10% of neurons lost,0.5298999999999999
+tracking,seg_stim,11,25% of neurons lost,0.6483000000000001
+tracking,seg_stim,11,10 min rest,0.0372
+tracking,seg_stim,11,"10 min rest, steady feedback stimulation",0.4526
+tracking,seg_stim,11,target 1.5x faster,0.6658000000000002
+tracking,seg_stim,11,motor 25% weaker,0.7426999999999999
+tracking,seg_stim,12,baseline,0.8240000000000001
+tracking,seg_stim,12,10% of neurons lost,0.752
+tracking,seg_stim,12,25% of neurons lost,0.6313000000000001
+tracking,seg_stim,12,10 min rest,0.17575
+tracking,seg_stim,12,"10 min rest, steady feedback stimulation",0.58785
+tracking,seg_stim,12,target 1.5x faster,0.6959500000000001
+tracking,seg_stim,12,motor 25% weaker,0.7820499999999999
+tracking,seg_stim,13,baseline,0.8725999999999999
+tracking,seg_stim,13,10% of neurons lost,0.8450500000000002
+tracking,seg_stim,13,25% of neurons lost,0.3699
+tracking,seg_stim,13,10 min rest,0.4660500000000001
+tracking,seg_stim,13,"10 min rest, steady feedback stimulation",0.45990000000000003
+tracking,seg_stim,13,target 1.5x faster,0.74605
+tracking,seg_stim,13,motor 25% weaker,0.8194000000000001
+tracking,seg_stim,14,baseline,0.8352499999999999
+tracking,seg_stim,14,10% of neurons lost,0.75095
+tracking,seg_stim,14,25% of neurons lost,0.69305
+tracking,seg_stim,14,10 min rest,0.46855
+tracking,seg_stim,14,"10 min rest, steady feedback stimulation",0.59985
+tracking,seg_stim,14,target 1.5x faster,0.6855
+tracking,seg_stim,14,motor 25% weaker,0.7987500000000001
+tracking,seg_stim,15,baseline,0.8244
+tracking,seg_stim,15,10% of neurons lost,0.7656499999999999
+tracking,seg_stim,15,25% of neurons lost,0.60045
+tracking,seg_stim,15,10 min rest,0.011
+tracking,seg_stim,15,"10 min rest, steady feedback stimulation",0.14
+tracking,seg_stim,15,target 1.5x faster,0.6765000000000001
+tracking,seg_stim,15,motor 25% weaker,0.7716
+tracking,seg_stim,16,baseline,0.8401500000000001
+tracking,seg_stim,16,10% of neurons lost,0.8112
+tracking,seg_stim,16,25% of neurons lost,0.36835
+tracking,seg_stim,16,10 min rest,0.4591000000000001
+tracking,seg_stim,16,"10 min rest, steady feedback stimulation",0.42015
+tracking,seg_stim,16,target 1.5x faster,0.74505
+tracking,seg_stim,16,motor 25% weaker,0.8222999999999999
+tracking,seg_stim,17,baseline,0.8282
+tracking,seg_stim,17,10% of neurons lost,0.5202
+tracking,seg_stim,17,25% of neurons lost,0.19865000000000002
+tracking,seg_stim,17,10 min rest,0.1036
+tracking,seg_stim,17,"10 min rest, steady feedback stimulation",0.26070000000000004
+tracking,seg_stim,17,target 1.5x faster,0.6971999999999999
+tracking,seg_stim,17,motor 25% weaker,0.7793
+tracking,seg_stim,18,baseline,0.7576499999999999
+tracking,seg_stim,18,10% of neurons lost,0.71155
+tracking,seg_stim,18,25% of neurons lost,0.541
+tracking,seg_stim,18,10 min rest,0.014500000000000002
+tracking,seg_stim,18,"10 min rest, steady feedback stimulation",0.48424999999999996
+tracking,seg_stim,18,target 1.5x faster,0.6025499999999999
+tracking,seg_stim,18,motor 25% weaker,0.65955
+tracking,seg_stim,19,baseline,0.86355
+tracking,seg_stim,19,10% of neurons lost,0.68685
+tracking,seg_stim,19,25% of neurons lost,0.70085
+tracking,seg_stim,19,10 min rest,0.24955
+tracking,seg_stim,19,"10 min rest, steady feedback stimulation",0.5224500000000001
+tracking,seg_stim,19,target 1.5x faster,0.71875
+tracking,seg_stim,19,motor 25% weaker,0.8021
+tracking,seg_stim,20,baseline,0.76915
+tracking,seg_stim,20,10% of neurons lost,0.6342000000000001
+tracking,seg_stim,20,25% of neurons lost,0.43025
+tracking,seg_stim,20,10 min rest,0.016900000000000002
+tracking,seg_stim,20,"10 min rest, steady feedback stimulation",0.10390000000000002
+tracking,seg_stim,20,target 1.5x faster,0.6687000000000001
+tracking,seg_stim,20,motor 25% weaker,0.7413000000000001
+tracking,seg_stim,21,baseline,0.8489000000000001
+tracking,seg_stim,21,10% of neurons lost,0.8023
+tracking,seg_stim,21,25% of neurons lost,0.47104999999999997
+tracking,seg_stim,21,10 min rest,0.48179999999999995
+tracking,seg_stim,21,"10 min rest, steady feedback stimulation",0.49224999999999997
+tracking,seg_stim,21,target 1.5x faster,0.7196
+tracking,seg_stim,21,motor 25% weaker,0.7938000000000001
+pong,feedback,10,baseline,5.775
+pong,feedback,10,10% of neurons lost,5.775
+pong,feedback,10,25% of neurons lost,5.45
+pong,feedback,10,10 min rest,5.825
+pong,feedback,10,ball 1.5x faster,1.4
+pong,feedback,10,motor 25% weaker,3.925
+pong,feedback,11,baseline,6.25
+pong,feedback,11,10% of neurons lost,6.525
+pong,feedback,11,25% of neurons lost,1.15
+pong,feedback,11,10 min rest,7.075
+pong,feedback,11,ball 1.5x faster,3.3
+pong,feedback,11,motor 25% weaker,4.95
+pong,feedback,12,baseline,6.925
+pong,feedback,12,10% of neurons lost,3.575
+pong,feedback,12,25% of neurons lost,4.85
+pong,feedback,12,10 min rest,5.85
+pong,feedback,12,ball 1.5x faster,3.1
+pong,feedback,12,motor 25% weaker,4.175
+pong,feedback,13,baseline,4.025
+pong,feedback,13,10% of neurons lost,2.825
+pong,feedback,13,25% of neurons lost,0.8
+pong,feedback,13,10 min rest,3.05
+pong,feedback,13,ball 1.5x faster,1.875
+pong,feedback,13,motor 25% weaker,2.9
+pong,feedback,14,baseline,3.15
+pong,feedback,14,10% of neurons lost,3.625
+pong,feedback,14,25% of neurons lost,3.575
+pong,feedback,14,10 min rest,2.375
+pong,feedback,14,ball 1.5x faster,2.325
+pong,feedback,14,motor 25% weaker,1.85
+pong,feedback,15,baseline,1.825
+pong,feedback,15,10% of neurons lost,1.35
+pong,feedback,15,25% of neurons lost,0.675
+pong,feedback,15,10 min rest,3.05
+pong,feedback,15,ball 1.5x faster,1.025
+pong,feedback,15,motor 25% weaker,1.45
+pong,feedback,16,baseline,5.175
+pong,feedback,16,10% of neurons lost,2.475
+pong,feedback,16,25% of neurons lost,0.675
+pong,feedback,16,10 min rest,4.475
+pong,feedback,16,ball 1.5x faster,2.5
+pong,feedback,16,motor 25% weaker,3.45
+pong,feedback,17,baseline,5.575
+pong,feedback,17,10% of neurons lost,5.3
+pong,feedback,17,25% of neurons lost,1.5
+pong,feedback,17,10 min rest,3.425
+pong,feedback,17,ball 1.5x faster,2.525
+pong,feedback,17,motor 25% weaker,3.65
+pong,feedback,18,baseline,7.575
+pong,feedback,18,10% of neurons lost,7.5
+pong,feedback,18,25% of neurons lost,2.35
+pong,feedback,18,10 min rest,6.7
+pong,feedback,18,ball 1.5x faster,3.4
+pong,feedback,18,motor 25% weaker,5.275
+pong,feedback,19,baseline,7.575
+pong,feedback,19,10% of neurons lost,8.075
+pong,feedback,19,25% of neurons lost,2.6
+pong,feedback,19,10 min rest,7.35
+pong,feedback,19,ball 1.5x faster,4.35
+pong,feedback,19,motor 25% weaker,5.075
+pong,feedback,20,baseline,3.925
+pong,feedback,20,10% of neurons lost,2.55
+pong,feedback,20,25% of neurons lost,2.15
+pong,feedback,20,10 min rest,6.55
+pong,feedback,20,ball 1.5x faster,2.15
+pong,feedback,20,motor 25% weaker,4.95
+pong,feedback,21,baseline,5.525
+pong,feedback,21,10% of neurons lost,7.1
+pong,feedback,21,25% of neurons lost,2.55
+pong,feedback,21,10 min rest,6.025
+pong,feedback,21,ball 1.5x faster,2.95
+pong,feedback,21,motor 25% weaker,2.5
+pong,seg_stim,10,baseline,2.925
+pong,seg_stim,10,10% of neurons lost,1.6
+pong,seg_stim,10,25% of neurons lost,0.775
+pong,seg_stim,10,10 min rest,0.325
+pong,seg_stim,10,"10 min rest, steady feedback stimulation",0.375
+pong,seg_stim,10,ball 1.5x faster,1.8
+pong,seg_stim,10,motor 25% weaker,2.1
+pong,seg_stim,11,baseline,0.7
+pong,seg_stim,11,10% of neurons lost,0.55
+pong,seg_stim,11,25% of neurons lost,0.625
+pong,seg_stim,11,10 min rest,0.2
+pong,seg_stim,11,"10 min rest, steady feedback stimulation",0.375
+pong,seg_stim,11,ball 1.5x faster,0.5
+pong,seg_stim,11,motor 25% weaker,0.7
+pong,seg_stim,12,baseline,1.875
+pong,seg_stim,12,10% of neurons lost,0.9
+pong,seg_stim,12,25% of neurons lost,0.625
+pong,seg_stim,12,10 min rest,0.225
+pong,seg_stim,12,"10 min rest, steady feedback stimulation",0.35
+pong,seg_stim,12,ball 1.5x faster,0.975
+pong,seg_stim,12,motor 25% weaker,1.175
+pong,seg_stim,13,baseline,3.775
+pong,seg_stim,13,10% of neurons lost,1.8
+pong,seg_stim,13,25% of neurons lost,0.4
+pong,seg_stim,13,10 min rest,0.375
+pong,seg_stim,13,"10 min rest, steady feedback stimulation",0.5
+pong,seg_stim,13,ball 1.5x faster,1.325
+pong,seg_stim,13,motor 25% weaker,1.675
+pong,seg_stim,14,baseline,2.65
+pong,seg_stim,14,10% of neurons lost,1.875
+pong,seg_stim,14,25% of neurons lost,1.575
+pong,seg_stim,14,10 min rest,0.2
+pong,seg_stim,14,"10 min rest, steady feedback stimulation",0.7
+pong,seg_stim,14,ball 1.5x faster,1.7
+pong,seg_stim,14,motor 25% weaker,1.825
+pong,seg_stim,15,baseline,0.675
+pong,seg_stim,15,10% of neurons lost,1.025
+pong,seg_stim,15,25% of neurons lost,0.625
+pong,seg_stim,15,10 min rest,0.275
+pong,seg_stim,15,"10 min rest, steady feedback stimulation",0.425
+pong,seg_stim,15,ball 1.5x faster,0.45
+pong,seg_stim,15,motor 25% weaker,0.475
+pong,seg_stim,16,baseline,2.9
+pong,seg_stim,16,10% of neurons lost,2.55
+pong,seg_stim,16,25% of neurons lost,1.525
+pong,seg_stim,16,10 min rest,0.125
+pong,seg_stim,16,"10 min rest, steady feedback stimulation",0.725
+pong,seg_stim,16,ball 1.5x faster,1.5
+pong,seg_stim,16,motor 25% weaker,2.125
+pong,seg_stim,17,baseline,2.25
+pong,seg_stim,17,10% of neurons lost,1.225
+pong,seg_stim,17,25% of neurons lost,0.475
+pong,seg_stim,17,10 min rest,0.275
+pong,seg_stim,17,"10 min rest, steady feedback stimulation",0.5
+pong,seg_stim,17,ball 1.5x faster,1.775
+pong,seg_stim,17,motor 25% weaker,1.6
+pong,seg_stim,18,baseline,1.1
+pong,seg_stim,18,10% of neurons lost,1.35
+pong,seg_stim,18,25% of neurons lost,0.4
+pong,seg_stim,18,10 min rest,0.125
+pong,seg_stim,18,"10 min rest, steady feedback stimulation",0.675
+pong,seg_stim,18,ball 1.5x faster,0.475
+pong,seg_stim,18,motor 25% weaker,0.725
+pong,seg_stim,19,baseline,3.575
+pong,seg_stim,19,10% of neurons lost,2.55
+pong,seg_stim,19,25% of neurons lost,1.125
+pong,seg_stim,19,10 min rest,0.175
+pong,seg_stim,19,"10 min rest, steady feedback stimulation",0.95
+pong,seg_stim,19,ball 1.5x faster,1.225
+pong,seg_stim,19,motor 25% weaker,2.725
+pong,seg_stim,20,baseline,1.85
+pong,seg_stim,20,10% of neurons lost,1.225
+pong,seg_stim,20,25% of neurons lost,0.35
+pong,seg_stim,20,10 min rest,0.225
+pong,seg_stim,20,"10 min rest, steady feedback stimulation",0.65
+pong,seg_stim,20,ball 1.5x faster,1.45
+pong,seg_stim,20,motor 25% weaker,1.1
+pong,seg_stim,21,baseline,3.025
+pong,seg_stim,21,10% of neurons lost,3.05
+pong,seg_stim,21,25% of neurons lost,1.5
+pong,seg_stim,21,10 min rest,0.175
+pong,seg_stim,21,"10 min rest, steady feedback stimulation",0.7
+pong,seg_stim,21,ball 1.5x faster,1.7
+pong,seg_stim,21,motor 25% weaker,2.85
+robot,feedback,10,baseline,2.925
+robot,feedback,10,10% of neurons lost,1.175
+robot,feedback,10,25% of neurons lost,1.85
+robot,feedback,10,10 min rest,1.725
+robot,feedback,10,twice as many pillars,1.725
+robot,feedback,10,motor 25% weaker,2.2
+robot,feedback,11,baseline,1.85
+robot,feedback,11,10% of neurons lost,1.75
+robot,feedback,11,25% of neurons lost,0.65
+robot,feedback,11,10 min rest,2.2
+robot,feedback,11,twice as many pillars,1.3
+robot,feedback,11,motor 25% weaker,1.3
+robot,feedback,12,baseline,2.45
+robot,feedback,12,10% of neurons lost,2.1
+robot,feedback,12,25% of neurons lost,0.925
+robot,feedback,12,10 min rest,2.9
+robot,feedback,12,twice as many pillars,2.2
+robot,feedback,12,motor 25% weaker,1.375
+robot,feedback,13,baseline,2.225
+robot,feedback,13,10% of neurons lost,2.2
+robot,feedback,13,25% of neurons lost,1.8
+robot,feedback,13,10 min rest,2.925
+robot,feedback,13,twice as many pillars,1.75
+robot,feedback,13,motor 25% weaker,2.275
+robot,feedback,14,baseline,0.075
+robot,feedback,14,10% of neurons lost,0.075
+robot,feedback,14,25% of neurons lost,0.15
+robot,feedback,14,10 min rest,0.075
+robot,feedback,14,twice as many pillars,0.075
+robot,feedback,14,motor 25% weaker,0.05
+robot,feedback,15,baseline,0.05
+robot,feedback,15,10% of neurons lost,0.05
+robot,feedback,15,25% of neurons lost,0.15
+robot,feedback,15,10 min rest,0.05
+robot,feedback,15,twice as many pillars,0.075
+robot,feedback,15,motor 25% weaker,0.075
+robot,feedback,16,baseline,1.65
+robot,feedback,16,10% of neurons lost,1.725
+robot,feedback,16,25% of neurons lost,1.325
+robot,feedback,16,10 min rest,2.1
+robot,feedback,16,twice as many pillars,1.15
+robot,feedback,16,motor 25% weaker,1.45
+robot,feedback,17,baseline,3.075
+robot,feedback,17,10% of neurons lost,2.25
+robot,feedback,17,25% of neurons lost,0.725
+robot,feedback,17,10 min rest,2.45
+robot,feedback,17,twice as many pillars,1.75
+robot,feedback,17,motor 25% weaker,2.025
+robot,feedback,18,baseline,2.75
+robot,feedback,18,10% of neurons lost,2.675
+robot,feedback,18,25% of neurons lost,1.3
+robot,feedback,18,10 min rest,3.225
+robot,feedback,18,twice as many pillars,1.5
+robot,feedback,18,motor 25% weaker,1.7
+robot,feedback,19,baseline,2.0
+robot,feedback,19,10% of neurons lost,1.775
+robot,feedback,19,25% of neurons lost,2.275
+robot,feedback,19,10 min rest,2.125
+robot,feedback,19,twice as many pillars,1.15
+robot,feedback,19,motor 25% weaker,1.75
+robot,feedback,20,baseline,3.325
+robot,feedback,20,10% of neurons lost,2.9
+robot,feedback,20,25% of neurons lost,2.15
+robot,feedback,20,10 min rest,3.8
+robot,feedback,20,twice as many pillars,2.25
+robot,feedback,20,motor 25% weaker,2.45
+robot,feedback,21,baseline,0.05
+robot,feedback,21,10% of neurons lost,0.05
+robot,feedback,21,25% of neurons lost,0.05
+robot,feedback,21,10 min rest,0.05
+robot,feedback,21,twice as many pillars,0.075
+robot,feedback,21,motor 25% weaker,0.075
+robot,seg_stim,10,baseline,1.4
+robot,seg_stim,10,10% of neurons lost,0.975
+robot,seg_stim,10,25% of neurons lost,0.7
+robot,seg_stim,10,10 min rest,0.15
+robot,seg_stim,10,"10 min rest, steady feedback stimulation",0.775
+robot,seg_stim,10,twice as many pillars,0.55
+robot,seg_stim,10,motor 25% weaker,0.95
+robot,seg_stim,11,baseline,1.025
+robot,seg_stim,11,10% of neurons lost,0.725
+robot,seg_stim,11,25% of neurons lost,0.775
+robot,seg_stim,11,10 min rest,0.125
+robot,seg_stim,11,"10 min rest, steady feedback stimulation",0.2
+robot,seg_stim,11,twice as many pillars,0.525
+robot,seg_stim,11,motor 25% weaker,0.475
+robot,seg_stim,12,baseline,0.75
+robot,seg_stim,12,10% of neurons lost,0.3
+robot,seg_stim,12,25% of neurons lost,0.4
+robot,seg_stim,12,10 min rest,0.15
+robot,seg_stim,12,"10 min rest, steady feedback stimulation",0.45
+robot,seg_stim,12,twice as many pillars,0.525
+robot,seg_stim,12,motor 25% weaker,0.45
+robot,seg_stim,13,baseline,1.4
+robot,seg_stim,13,10% of neurons lost,1.85
+robot,seg_stim,13,25% of neurons lost,0.725
+robot,seg_stim,13,10 min rest,0.1
+robot,seg_stim,13,"10 min rest, steady feedback stimulation",0.85
+robot,seg_stim,13,twice as many pillars,0.5
+robot,seg_stim,13,motor 25% weaker,1.05
+robot,seg_stim,14,baseline,1.85
+robot,seg_stim,14,10% of neurons lost,1.25
+robot,seg_stim,14,25% of neurons lost,0.825
+robot,seg_stim,14,10 min rest,0.15
+robot,seg_stim,14,"10 min rest, steady feedback stimulation",0.975
+robot,seg_stim,14,twice as many pillars,1.15
+robot,seg_stim,14,motor 25% weaker,0.85
+robot,seg_stim,15,baseline,1.975
+robot,seg_stim,15,10% of neurons lost,1.45
+robot,seg_stim,15,25% of neurons lost,0.875
+robot,seg_stim,15,10 min rest,0.175
+robot,seg_stim,15,"10 min rest, steady feedback stimulation",1.95
+robot,seg_stim,15,twice as many pillars,0.875
+robot,seg_stim,15,motor 25% weaker,1.3
+robot,seg_stim,16,baseline,0.5
+robot,seg_stim,16,10% of neurons lost,0.525
+robot,seg_stim,16,25% of neurons lost,0.2
+robot,seg_stim,16,10 min rest,0.1
+robot,seg_stim,16,"10 min rest, steady feedback stimulation",0.775
+robot,seg_stim,16,twice as many pillars,0.45
+robot,seg_stim,16,motor 25% weaker,0.375
+robot,seg_stim,17,baseline,1.85
+robot,seg_stim,17,10% of neurons lost,1.625
+robot,seg_stim,17,25% of neurons lost,0.45
+robot,seg_stim,17,10 min rest,0.1
+robot,seg_stim,17,"10 min rest, steady feedback stimulation",1.95
+robot,seg_stim,17,twice as many pillars,1.25
+robot,seg_stim,17,motor 25% weaker,1.2
+robot,seg_stim,18,baseline,1.425
+robot,seg_stim,18,10% of neurons lost,1.475
+robot,seg_stim,18,25% of neurons lost,0.8
+robot,seg_stim,18,10 min rest,0.1
+robot,seg_stim,18,"10 min rest, steady feedback stimulation",1.325
+robot,seg_stim,18,twice as many pillars,1.45
+robot,seg_stim,18,motor 25% weaker,0.575
+robot,seg_stim,19,baseline,1.525
+robot,seg_stim,19,10% of neurons lost,1.05
+robot,seg_stim,19,25% of neurons lost,1.175
+robot,seg_stim,19,10 min rest,0.1
+robot,seg_stim,19,"10 min rest, steady feedback stimulation",1.25
+robot,seg_stim,19,twice as many pillars,0.825
+robot,seg_stim,19,motor 25% weaker,1.025
+robot,seg_stim,20,baseline,2.1
+robot,seg_stim,20,10% of neurons lost,1.575
+robot,seg_stim,20,25% of neurons lost,1.175
+robot,seg_stim,20,10 min rest,0.2
+robot,seg_stim,20,"10 min rest, steady feedback stimulation",1.225
+robot,seg_stim,20,twice as many pillars,1.625
+robot,seg_stim,20,motor 25% weaker,1.8
+robot,seg_stim,21,baseline,1.9
+robot,seg_stim,21,10% of neurons lost,1.375
+robot,seg_stim,21,25% of neurons lost,1.075
+robot,seg_stim,21,10 min rest,0.1
+robot,seg_stim,21,"10 min rest, steady feedback stimulation",2.1
+robot,seg_stim,21,twice as many pillars,1.05
+robot,seg_stim,21,motor 25% weaker,1.2
+pulse_order,feedback,10,delay -60 ms,0.9838709677419355
+pulse_order,feedback,10,delay 0 ms,0.8787878787878788
+pulse_order,feedback,10,delay 40 ms,0.49230769230769234
+pulse_order,feedback,10,delay 100 ms,0.4678362573099415
+pulse_order,feedback,10,baseline,0.724
+pulse_order,feedback,10,10% of neurons lost,0.732
+pulse_order,feedback,10,25% of neurons lost,0.748
+pulse_order,feedback,10,10 min rest,0.652
+pulse_order,feedback,11,delay -60 ms,0.9946236559139785
+pulse_order,feedback,11,delay 0 ms,0.8888888888888888
+pulse_order,feedback,11,delay 40 ms,0.5230769230769231
+pulse_order,feedback,11,delay 100 ms,0.49122807017543857
+pulse_order,feedback,11,baseline,0.736
+pulse_order,feedback,11,10% of neurons lost,0.74
+pulse_order,feedback,11,25% of neurons lost,0.696
+pulse_order,feedback,11,10 min rest,0.736
+pulse_order,feedback,12,delay -60 ms,0.989247311827957
+pulse_order,feedback,12,delay 0 ms,0.9747474747474747
+pulse_order,feedback,12,delay 40 ms,0.558974358974359
+pulse_order,feedback,12,delay 100 ms,0.5146198830409356
+pulse_order,feedback,12,baseline,0.752
+pulse_order,feedback,12,10% of neurons lost,0.76
+pulse_order,feedback,12,25% of neurons lost,0.748
+pulse_order,feedback,12,10 min rest,0.724
+pulse_order,feedback,13,delay -60 ms,0.989247311827957
+pulse_order,feedback,13,delay 0 ms,0.9393939393939394
+pulse_order,feedback,13,delay 40 ms,0.5076923076923077
+pulse_order,feedback,13,delay 100 ms,0.5263157894736842
+pulse_order,feedback,13,baseline,0.736
+pulse_order,feedback,13,10% of neurons lost,0.776
+pulse_order,feedback,13,25% of neurons lost,0.768
+pulse_order,feedback,13,10 min rest,0.704
+pulse_order,feedback,14,delay -60 ms,0.989247311827957
+pulse_order,feedback,14,delay 0 ms,0.9747474747474747
+pulse_order,feedback,14,delay 40 ms,0.5487179487179488
+pulse_order,feedback,14,delay 100 ms,0.5146198830409356
+pulse_order,feedback,14,baseline,0.728
+pulse_order,feedback,14,10% of neurons lost,0.756
+pulse_order,feedback,14,25% of neurons lost,0.744
+pulse_order,feedback,14,10 min rest,0.7
+pulse_order,feedback,15,delay -60 ms,0.8924731182795699
+pulse_order,feedback,15,delay 0 ms,0.8787878787878788
+pulse_order,feedback,15,delay 40 ms,0.517948717948718
+pulse_order,feedback,15,delay 100 ms,0.4619883040935672
+pulse_order,feedback,15,baseline,0.708
+pulse_order,feedback,15,10% of neurons lost,0.7
+pulse_order,feedback,15,25% of neurons lost,0.752
+pulse_order,feedback,15,10 min rest,0.78
+pulse_order,feedback,16,delay -60 ms,1.0
+pulse_order,feedback,16,delay 0 ms,0.9444444444444444
+pulse_order,feedback,16,delay 40 ms,0.5794871794871795
+pulse_order,feedback,16,delay 100 ms,0.4502923976608187
+pulse_order,feedback,16,baseline,0.776
+pulse_order,feedback,16,10% of neurons lost,0.78
+pulse_order,feedback,16,25% of neurons lost,0.76
+pulse_order,feedback,16,10 min rest,0.768
+pulse_order,feedback,17,delay -60 ms,1.0
+pulse_order,feedback,17,delay 0 ms,0.9646464646464646
+pulse_order,feedback,17,delay 40 ms,0.5743589743589743
+pulse_order,feedback,17,delay 100 ms,0.4444444444444444
+pulse_order,feedback,17,baseline,0.764
+pulse_order,feedback,17,10% of neurons lost,0.768
+pulse_order,feedback,17,25% of neurons lost,0.752
+pulse_order,feedback,17,10 min rest,0.728
+pulse_order,feedback,18,delay -60 ms,1.0
+pulse_order,feedback,18,delay 0 ms,0.9949494949494949
+pulse_order,feedback,18,delay 40 ms,0.5794871794871795
+pulse_order,feedback,18,delay 100 ms,0.4444444444444444
+pulse_order,feedback,18,baseline,0.808
+pulse_order,feedback,18,10% of neurons lost,0.824
+pulse_order,feedback,18,25% of neurons lost,0.812
+pulse_order,feedback,18,10 min rest,0.78
+pulse_order,feedback,19,delay -60 ms,0.9946236559139785
+pulse_order,feedback,19,delay 0 ms,0.9545454545454546
+pulse_order,feedback,19,delay 40 ms,0.517948717948718
+pulse_order,feedback,19,delay 100 ms,0.49707602339181284
+pulse_order,feedback,19,baseline,0.732
+pulse_order,feedback,19,10% of neurons lost,0.796
+pulse_order,feedback,19,25% of neurons lost,0.772
+pulse_order,feedback,19,10 min rest,0.692
+pulse_order,feedback,20,delay -60 ms,0.967741935483871
+pulse_order,feedback,20,delay 0 ms,0.9595959595959596
+pulse_order,feedback,20,delay 40 ms,0.5230769230769231
+pulse_order,feedback,20,delay 100 ms,0.5789473684210527
+pulse_order,feedback,20,baseline,0.76
+pulse_order,feedback,20,10% of neurons lost,0.752
+pulse_order,feedback,20,25% of neurons lost,0.708
+pulse_order,feedback,20,10 min rest,0.768
+pulse_order,feedback,21,delay -60 ms,0.9946236559139785
+pulse_order,feedback,21,delay 0 ms,0.9595959595959596
+pulse_order,feedback,21,delay 40 ms,0.5692307692307692
+pulse_order,feedback,21,delay 100 ms,0.49122807017543857
+pulse_order,feedback,21,baseline,0.744
+pulse_order,feedback,21,10% of neurons lost,0.764
+pulse_order,feedback,21,25% of neurons lost,0.736
+pulse_order,feedback,21,10 min rest,0.72
+pulse_order,seg_stim,10,delay -60 ms,0.7365591397849462
+pulse_order,seg_stim,10,delay 0 ms,0.6161616161616161
+pulse_order,seg_stim,10,delay 40 ms,0.5076923076923077
+pulse_order,seg_stim,10,delay 100 ms,0.4678362573099415
+pulse_order,seg_stim,10,baseline,0.628
+pulse_order,seg_stim,10,10% of neurons lost,0.592
+pulse_order,seg_stim,10,25% of neurons lost,0.552
+pulse_order,seg_stim,10,10 min rest,0.56
+pulse_order,seg_stim,10,"10 min rest, steady feedback stimulation",0.596
+pulse_order,seg_stim,11,delay -60 ms,0.6559139784946236
+pulse_order,seg_stim,11,delay 0 ms,0.5757575757575758
+pulse_order,seg_stim,11,delay 40 ms,0.5128205128205128
+pulse_order,seg_stim,11,delay 100 ms,0.52046783625731
+pulse_order,seg_stim,11,baseline,0.516
+pulse_order,seg_stim,11,10% of neurons lost,0.552
+pulse_order,seg_stim,11,25% of neurons lost,0.568
+pulse_order,seg_stim,11,10 min rest,0.564
+pulse_order,seg_stim,11,"10 min rest, steady feedback stimulation",0.56
+pulse_order,seg_stim,12,delay -60 ms,0.7473118279569892
+pulse_order,seg_stim,12,delay 0 ms,0.7323232323232324
+pulse_order,seg_stim,12,delay 40 ms,0.5230769230769231
+pulse_order,seg_stim,12,delay 100 ms,0.543859649122807
+pulse_order,seg_stim,12,baseline,0.608
+pulse_order,seg_stim,12,10% of neurons lost,0.6
+pulse_order,seg_stim,12,25% of neurons lost,0.608
+pulse_order,seg_stim,12,10 min rest,0.56
+pulse_order,seg_stim,12,"10 min rest, steady feedback stimulation",0.656
+pulse_order,seg_stim,13,delay -60 ms,0.7903225806451613
+pulse_order,seg_stim,13,delay 0 ms,0.7424242424242424
+pulse_order,seg_stim,13,delay 40 ms,0.5128205128205128
+pulse_order,seg_stim,13,delay 100 ms,0.49122807017543857
+pulse_order,seg_stim,13,baseline,0.684
+pulse_order,seg_stim,13,10% of neurons lost,0.648
+pulse_order,seg_stim,13,25% of neurons lost,0.616
+pulse_order,seg_stim,13,10 min rest,0.532
+pulse_order,seg_stim,13,"10 min rest, steady feedback stimulation",0.692
+pulse_order,seg_stim,14,delay -60 ms,0.6397849462365591
+pulse_order,seg_stim,14,delay 0 ms,0.5404040404040404
+pulse_order,seg_stim,14,delay 40 ms,0.5076923076923077
+pulse_order,seg_stim,14,delay 100 ms,0.49707602339181284
+pulse_order,seg_stim,14,baseline,0.572
+pulse_order,seg_stim,14,10% of neurons lost,0.552
+pulse_order,seg_stim,14,25% of neurons lost,0.548
+pulse_order,seg_stim,14,10 min rest,0.66
+pulse_order,seg_stim,14,"10 min rest, steady feedback stimulation",0.636
+pulse_order,seg_stim,15,delay -60 ms,0.7419354838709677
+pulse_order,seg_stim,15,delay 0 ms,0.6919191919191919
+pulse_order,seg_stim,15,delay 40 ms,0.49743589743589745
+pulse_order,seg_stim,15,delay 100 ms,0.5087719298245614
+pulse_order,seg_stim,15,baseline,0.628
+pulse_order,seg_stim,15,10% of neurons lost,0.64
+pulse_order,seg_stim,15,25% of neurons lost,0.608
+pulse_order,seg_stim,15,10 min rest,0.548
+pulse_order,seg_stim,15,"10 min rest, steady feedback stimulation",0.64
+pulse_order,seg_stim,16,delay -60 ms,0.6344086021505376
+pulse_order,seg_stim,16,delay 0 ms,0.6262626262626263
+pulse_order,seg_stim,16,delay 40 ms,0.47692307692307695
+pulse_order,seg_stim,16,delay 100 ms,0.4502923976608187
+pulse_order,seg_stim,16,baseline,0.612
+pulse_order,seg_stim,16,10% of neurons lost,0.548
+pulse_order,seg_stim,16,25% of neurons lost,0.524
+pulse_order,seg_stim,16,10 min rest,0.544
+pulse_order,seg_stim,16,"10 min rest, steady feedback stimulation",0.504
+pulse_order,seg_stim,17,delay -60 ms,0.7526881720430108
+pulse_order,seg_stim,17,delay 0 ms,0.6666666666666666
+pulse_order,seg_stim,17,delay 40 ms,0.5538461538461539
+pulse_order,seg_stim,17,delay 100 ms,0.49122807017543857
+pulse_order,seg_stim,17,baseline,0.504
+pulse_order,seg_stim,17,10% of neurons lost,0.64
+pulse_order,seg_stim,17,25% of neurons lost,0.616
+pulse_order,seg_stim,17,10 min rest,0.592
+pulse_order,seg_stim,17,"10 min rest, steady feedback stimulation",0.636
+pulse_order,seg_stim,18,delay -60 ms,0.8817204301075269
+pulse_order,seg_stim,18,delay 0 ms,0.7575757575757576
+pulse_order,seg_stim,18,delay 40 ms,0.5487179487179488
+pulse_order,seg_stim,18,delay 100 ms,0.5321637426900585
+pulse_order,seg_stim,18,baseline,0.668
+pulse_order,seg_stim,18,10% of neurons lost,0.648
+pulse_order,seg_stim,18,25% of neurons lost,0.624
+pulse_order,seg_stim,18,10 min rest,0.572
+pulse_order,seg_stim,18,"10 min rest, steady feedback stimulation",0.648
+pulse_order,seg_stim,19,delay -60 ms,0.6774193548387096
+pulse_order,seg_stim,19,delay 0 ms,0.5959595959595959
+pulse_order,seg_stim,19,delay 40 ms,0.5025641025641026
+pulse_order,seg_stim,19,delay 100 ms,0.4444444444444444
+pulse_order,seg_stim,19,baseline,0.592
+pulse_order,seg_stim,19,10% of neurons lost,0.492
+pulse_order,seg_stim,19,25% of neurons lost,0.548
+pulse_order,seg_stim,19,10 min rest,0.468
+pulse_order,seg_stim,19,"10 min rest, steady feedback stimulation",0.572
+pulse_order,seg_stim,20,delay -60 ms,0.7096774193548387
+pulse_order,seg_stim,20,delay 0 ms,0.6313131313131313
+pulse_order,seg_stim,20,delay 40 ms,0.5333333333333333
+pulse_order,seg_stim,20,delay 100 ms,0.5029239766081871
+pulse_order,seg_stim,20,baseline,0.58
+pulse_order,seg_stim,20,10% of neurons lost,0.556
+pulse_order,seg_stim,20,25% of neurons lost,0.54
+pulse_order,seg_stim,20,10 min rest,0.56
+pulse_order,seg_stim,20,"10 min rest, steady feedback stimulation",0.536
+pulse_order,seg_stim,21,delay -60 ms,0.8870967741935484
+pulse_order,seg_stim,21,delay 0 ms,0.8181818181818182
+pulse_order,seg_stim,21,delay 40 ms,0.5692307692307692
+pulse_order,seg_stim,21,delay 100 ms,0.5497076023391813
+pulse_order,seg_stim,21,baseline,0.628
+pulse_order,seg_stim,21,10% of neurons lost,0.684
+pulse_order,seg_stim,21,25% of neurons lost,0.632
+pulse_order,seg_stim,21,10 min rest,0.44
+pulse_order,seg_stim,21,"10 min rest, steady feedback stimulation",0.684
+pulse_order,yoked,10,delay -60 ms,0.3817204301075269
+pulse_order,yoked,10,delay 0 ms,0.43434343434343436
+pulse_order,yoked,10,delay 40 ms,0.5487179487179488
+pulse_order,yoked,10,delay 100 ms,0.4502923976608187
+pulse_order,yoked,10,baseline,0.456
+pulse_order,yoked,11,delay -60 ms,0.25268817204301075
+pulse_order,yoked,11,delay 0 ms,0.40404040404040403
+pulse_order,yoked,11,delay 40 ms,0.4358974358974359
+pulse_order,yoked,11,delay 100 ms,0.43859649122807015
+pulse_order,yoked,11,baseline,0.384
+pulse_order,yoked,12,delay -60 ms,0.3817204301075269
+pulse_order,yoked,12,delay 0 ms,0.46464646464646464
+pulse_order,yoked,12,delay 40 ms,0.5384615384615384
+pulse_order,yoked,12,delay 100 ms,0.5672514619883041
+pulse_order,yoked,12,baseline,0.404
+pulse_order,yoked,13,delay -60 ms,0.3817204301075269
+pulse_order,yoked,13,delay 0 ms,0.40404040404040403
+pulse_order,yoked,13,delay 40 ms,0.46153846153846156
+pulse_order,yoked,13,delay 100 ms,0.5321637426900585
+pulse_order,yoked,13,baseline,0.432
+pulse_order,yoked,14,delay -60 ms,0.46236559139784944
+pulse_order,yoked,14,delay 0 ms,0.5404040404040404
+pulse_order,yoked,14,delay 40 ms,0.49230769230769234
+pulse_order,yoked,14,delay 100 ms,0.5321637426900585
+pulse_order,yoked,14,baseline,0.512
+pulse_order,yoked,15,delay -60 ms,0.44623655913978494
+pulse_order,yoked,15,delay 0 ms,0.5151515151515151
+pulse_order,yoked,15,delay 40 ms,0.46153846153846156
+pulse_order,yoked,15,delay 100 ms,0.52046783625731
+pulse_order,yoked,15,baseline,0.456
+pulse_order,yoked,16,delay -60 ms,0.5376344086021505
+pulse_order,yoked,16,delay 0 ms,0.5151515151515151
+pulse_order,yoked,16,delay 40 ms,0.48205128205128206
+pulse_order,yoked,16,delay 100 ms,0.5029239766081871
+pulse_order,yoked,16,baseline,0.5
+pulse_order,yoked,17,delay -60 ms,0.6290322580645161
+pulse_order,yoked,17,delay 0 ms,0.5808080808080808
+pulse_order,yoked,17,delay 40 ms,0.558974358974359
+pulse_order,yoked,17,delay 100 ms,0.5380116959064327
+pulse_order,yoked,17,baseline,0.516
+pulse_order,yoked,18,delay -60 ms,0.5645161290322581
+pulse_order,yoked,18,delay 0 ms,0.4898989898989899
+pulse_order,yoked,18,delay 40 ms,0.48717948717948717
+pulse_order,yoked,18,delay 100 ms,0.4678362573099415
+pulse_order,yoked,18,baseline,0.436
+pulse_order,yoked,19,delay -60 ms,0.46774193548387094
+pulse_order,yoked,19,delay 0 ms,0.4393939393939394
+pulse_order,yoked,19,delay 40 ms,0.5025641025641026
+pulse_order,yoked,19,delay 100 ms,0.5029239766081871
+pulse_order,yoked,19,baseline,0.456
+pulse_order,yoked,20,delay -60 ms,0.3387096774193548
+pulse_order,yoked,20,delay 0 ms,0.3939393939393939
+pulse_order,yoked,20,delay 40 ms,0.48205128205128206
+pulse_order,yoked,20,delay 100 ms,0.5146198830409356
+pulse_order,yoked,20,baseline,0.428
+pulse_order,yoked,21,delay -60 ms,0.7795698924731183
+pulse_order,yoked,21,delay 0 ms,0.6464646464646465
+pulse_order,yoked,21,delay 40 ms,0.5743589743589743
+pulse_order,yoked,21,delay 100 ms,0.47368421052631576
+pulse_order,yoked,21,baseline,0.656

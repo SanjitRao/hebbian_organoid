@@ -8,6 +8,15 @@ Each neuron also has a dendritic compartment that low-passes spikes from the fee
 neurons. With feedback = "dendrite" its deviation from its own running mean is the neuron's
 private third factor, so no global signal exists.
 
+Optional, off by default:
+  nmda_frac        a share f of each recurrent excitatory input decays with tau_nmda instead of
+                   tau_syn_e: g_fast += (1-f) w, g_slow += f w tau_syn_e/tau_nmda, so the charge per
+                   spike is the same. nmda_stim extends this to electrode-evoked input
+                   (pulses mostly excite axons, which then release transmitter). No voltage dependence (magnesium block) is modelled.
+  hetero_sd        membrane time constants vary log-normally between neurons, with mean tau_m
+  slow_adapt_frac  some excitatory neurons adapt over 1-2 s; a constant drive offsets the extra
+                   adaptation they have at the target rate
+
 Weight convention: W[post, pre]. Neurons 0..n_exc-1 are excitatory. Each neuron's outgoing
 weights have a single sign (Dale's law), enforced by storing magnitudes. Only E->* weights
 are plastic.
@@ -119,6 +128,114 @@ def run_window(n_ms, dt, ne, V, w_ad, ge, gi, ref, x_pre, x_post, r_slow, r_out,
 
 
 @njit(cache=True, fastmath=True)
+def run_window_varied(n_ms, dt, ne, V, w_ad, ge, gi, ref, x_pre, x_post, r_slow, r_out,
+               phase, rates, W, Win, B, dend, dend_sum, h_pre, h_post, h_xpost, p, rule,
+               plastic, raster, explore, Vx, gn, tau_m, tau_w, b_ad, bg, f_slow, d_slow, jump_slow, slow_stim):
+    """run_window with per-neuron constants and slow excitatory synapses.
+
+    A separate copy because any edit to run_window changes its rounding, and the published runs
+    must replay exactly. With the options neutral the two agree to rounding (see the tests).
+    """
+    (v_rest, v_reset, v_th, du, rho0, t_ref, tau_e, tau_i, tau_pre, tau_post, tau_rate, tau_ro, tau_d) = p
+    n = V.size
+    nel = rates.size
+    nfb = B.shape[0]                       # 0 when the dendritic pathway is unused
+    de, di = np.exp(-dt / tau_e), np.exp(-dt / tau_i)
+    dpre, dpost = np.exp(-dt / tau_pre), np.exp(-dt / tau_post)
+    dout, dslow, dd = np.exp(-dt / tau_ro), np.exp(-dt / tau_rate), np.exp(-dt / tau_d)
+    spk = np.zeros(n, dtype=np.bool_)
+    for t in range(n_ms):
+        for i in range(n):
+            ge[i] *= de
+            gi[i] *= di
+        if f_slow > 0.0:
+            for i in range(n):
+                gn[i] *= d_slow
+        # Electrode pulses: regular trains whose rate encodes the state.
+        for k in range(nel):
+            phase[k] += rates[k] * dt * 1e-3
+            if phase[k] >= 1.0:
+                phase[k] -= 1.0
+                if slow_stim:
+                    for i in range(n):
+                        ge[i] += (1.0 - f_slow) * Win[k, i]
+                        gn[i] += jump_slow * Win[k, i]
+                else:
+                    for i in range(n):
+                        ge[i] += Win[k, i]
+        for i in range(n):
+            drive = bg[i] + ge[i] - gi[i] - w_ad[i] + explore[i]
+            if f_slow > 0.0:
+                drive += gn[i]
+            V[i] += dt / tau_m[i] * (v_rest - V[i] + drive)
+            Vx[i] += dt / tau_m[i] * (explore[i] - Vx[i])
+            w_ad[i] -= dt / tau_w[i] * w_ad[i]
+            prob = 0.0
+            base = 0.0
+            if ref[i] > 0:
+                ref[i] -= dt
+                V[i] = v_reset
+                Vx[i] = 0.0
+            else:
+                h = rho0 * dt * np.exp(min((V[i] - v_th) / du, 8.0))
+                prob = 1.0 - np.exp(-h)
+                if plastic and rule == 0:
+                    if Vx[i] == 0.0:
+                        base = prob
+                    else:
+                        base = 1.0 - np.exp(
+                            -rho0 * dt * np.exp(min((V[i] - Vx[i] - v_th) / du, 8.0)))
+            s = np.random.random() < prob
+            spk[i] = s
+            if plastic:                    # postsynaptic factor of the Hebbian term
+                if rule == 0:
+                    h_post[t, i] = (1.0 if s else 0.0) - base
+                elif rule == 1:
+                    h_post[t, i] = (1.0 if s else 0.0) - r_slow[i] * dt * 1e-3
+                else:
+                    h_post[t, i] = 1.0 if s else 0.0
+                h_xpost[t, i] = x_post[i]
+            r_slow[i] = r_slow[i] * dslow + (1.0 - dslow) * (1000.0 / dt if s else 0.0)
+            r_out[i] = r_out[i] * dout + (1.0 - dout) * (1000.0 / dt if s else 0.0)
+        if plastic:
+            for j in range(ne):
+                h_pre[t, j] = x_pre[j]
+        for i in range(n):
+            x_pre[i] *= dpre
+            x_post[i] *= dpost
+            if spk[i]:
+                x_pre[i] += 1.0
+                x_post[i] += 1.0
+                V[i] = v_reset
+                ref[i] = t_ref
+                if i < ne:
+                    w_ad[i] += b_ad[i]
+                raster[t, i] = 1
+        for j in range(n):
+            if spk[j]:
+                if j < ne:
+                    if f_slow > 0.0:
+                        for i in range(n):
+                            ge[i] += (1.0 - f_slow) * W[i, j]
+                            gn[i] += jump_slow * W[i, j]
+                    else:
+                        for i in range(n):
+                            ge[i] += W[i, j]
+                else:
+                    for i in range(n):
+                        gi[i] += W[i, j]
+        if nfb:
+            for i in range(n):
+                dend[i] *= dd
+            for j in range(nfb):           # feedback neurons are excitatory 0..nfb-1
+                if spk[j]:
+                    for i in range(n):
+                        dend[i] += B[j, i]
+            for i in range(n):
+                dend_sum[i] += dend[i]
+
+
+@njit(cache=True, fastmath=True)
 def apply_update(W, W_slow, elig, ne, gain, w_max, homeo, r_slow, r_target, c_in, c_out, j0):
     """dW = gain[post] * eligibility, with homeostatic scaling, bounds and consolidation.
 
@@ -179,13 +296,34 @@ class Tissue:
         nfb = cfg.n_feedback if cfg.feedback == "dendrite" else 0
         self.B = rng.gamma(4.0, 0.25 / max(nfb, 1), (nfb, n)).astype(np.float64)
         self.d_mean = np.full(n, cfg.r_target * cfg.tau_dend * 1e-3)
+        self.varied = cfg.nmda_frac > 0 or cfg.hetero_sd > 0 or cfg.slow_adapt_frac > 0
+        self._neuron_types()
         self.reset_state(rng)
+
+    def _neuron_types(self):
+        """Per-neuron constants. Their own random stream leaves everything else unchanged."""
+        c, n, ne = self.cfg, self.n, self.ne
+        rng = np.random.default_rng([c.seed, 77])
+        tau_m, tau_w = np.full(n, c.tau_m), np.full(n, c.tau_w)
+        self.b_ad, self.bg, self.w_rest = np.full(n, c.b_exc), np.full(n, c.i_bg), np.zeros(n)
+        if c.hetero_sd > 0:
+            tau_m = c.tau_m * np.exp(c.hetero_sd * rng.standard_normal(n) - c.hetero_sd ** 2 / 2)
+            tau_m = np.clip(tau_m, 5.0, 100.0)
+        if c.slow_adapt_frac > 0:
+            idx = rng.permutation(ne)[: int(round(c.slow_adapt_frac * ne))]
+            tau_w[idx] = c.tau_w_slow * rng.uniform(2 / 3, 4 / 3, idx.size)
+            self.b_ad[idx] = c.b_slow
+            per_hz = 1e-3 * (self.b_ad * tau_w)[idx]        # mean adaptation per Hz of firing
+            self.w_rest[idx] = c.r_target * per_hz           # they start already adapted
+            self.bg[idx] += c.r_target * (per_hz - 1e-3 * c.b_exc * c.tau_w)
+        self.tau_m, self.tau_w = tau_m, tau_w
 
     def reset_state(self, rng):
         """Clear fast state between episodes. Weights and slow averages persist."""
         n, c = self.n, self.cfg
         self.V = rng.uniform(c.v_rest, c.v_thresh, n)
-        self.w_ad, self.ge, self.gi = np.zeros(n), np.zeros(n), np.zeros(n)
+        self.w_ad, self.ge, self.gi = self.w_rest.copy(), np.zeros(n), np.zeros(n)
+        self.gn = np.zeros(n)                # slow part of the excitatory input
         self.ref, self.r_out = np.zeros(n), np.zeros(n)
         self.Vx = np.zeros(n)
         self.dend = self.d_mean.copy()
@@ -203,10 +341,16 @@ class Tissue:
         post, xpost = np.zeros((2, n_ms, self.n), dtype=np.float32)
         raster = np.zeros((n_ms, self.n), dtype=np.uint8)
         dsum = np.zeros(self.n)
-        run_window(n_ms, c.dt, ne, self.V, self.w_ad, self.ge, self.gi,
-                   self.ref, self.x_pre, self.x_post, self.r_slow, self.r_out, self.phase,
-                   rates, self.W, Win, self.B, self.dend, dsum, pre, post, xpost,
-                   self.params, RULES[c.rule], plastic, raster, explore, self.Vx)
+        args = (n_ms, c.dt, ne, self.V, self.w_ad, self.ge, self.gi,
+                self.ref, self.x_pre, self.x_post, self.r_slow, self.r_out, self.phase,
+                rates, self.W, Win, self.B, self.dend, dsum, pre, post, xpost)
+        rest = (RULES[c.rule], plastic, raster, explore, self.Vx)
+        if self.varied:
+            run_window_varied(*args, self.params[1:9] + self.params[12:], *rest, self.gn, self.tau_m,
+                              self.tau_w, self.b_ad, self.bg, c.nmda_frac, np.exp(-c.dt / c.tau_nmda),
+                              c.nmda_frac * c.tau_syn_e / c.tau_nmda, c.nmda_stim)
+        else:
+            run_window(*args, self.params, *rest)
         if self.B.shape[0]:
             d = dsum / n_ms
             # relative change of dendritic drive, rescaled to the units of the trainer's signal

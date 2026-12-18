@@ -21,6 +21,13 @@ class Config:
     tau_syn_i: float = 10.0
     tau_w: float = 150.0         # spike-frequency adaptation
     b_exc: float = 0.5           # adaptation jump per spike (mV), excitatory only
+    nmda_frac: float = 0.0       # share of each recurrent excitatory input that is slow (0 = off)
+    tau_nmda: float = 100.0      # its decay time; total charge per spike does not change
+    nmda_stim: bool = False      # does electrode-evoked input have the same slow share?
+    hetero_sd: float = 0.0       # log-s.d. of membrane time constants across neurons (0 = off)
+    slow_adapt_frac: float = 0.0 # share of excitatory neurons with slow adaptation (0 = off)
+    tau_w_slow: float = 1500.0   # their adaptation time, drawn within +-33%
+    b_slow: float = 0.15         # their adaptation jump per spike (mV)
     i_bg: float = 11.0           # tonic background depolarisation (mV)
     w_exc: float = 0.12          # mean initial E->* weight
     w_inh: float = 0.4           # mean initial I->* weight
@@ -60,6 +67,7 @@ class Config:
     readout_gain: float = 0.4    # fraction of max force per Hz of rate difference
 
     # --- task -------------------------------------------------------------
+    task: str = "cartpole"       # a name in organoid/tasks.py, or "series" for your own data
     control_ms: int = 20
     force_max: float = 10.0
     max_steps: int = 500
@@ -89,6 +97,7 @@ class Config:
     center_reward: float = 0.0   # per-step reward for being near the track centre
     eta_critic: float = 0.1
     lam: float = 0.8
+    signal_rms: float = 0.0      # rescale the signal to this running size (0 = leave as it is)
     critic_warmup: int = 50      # episodes before the training signal is switched on
 
     def but(self, **kw):
