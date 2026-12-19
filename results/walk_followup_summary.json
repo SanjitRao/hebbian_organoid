@@ -1,0 +1,499 @@
+{
+ "choice": {
+  "name": "comb_t15",
+  "inh_target": 15.0,
+  "total_rank": {
+   "comb_t15": 0,
+   "comb_t20": 3,
+   "comb_t25": 3
+  },
+  "mean_rate": {
+   "comb_t15": 10.299813043355103,
+   "comb_t20": 13.732638863470365,
+   "comb_t25": 18.035855074313034
+  },
+  "mean_score_and_rate": {
+   "pulse_order_padded_mixed": {
+    "comb_t15": [
+     0.6773333333333333,
+     13.670536480777841
+    ],
+    "comb_t20": [
+     0.6093333333333333,
+     19.476172234716305
+    ],
+    "comb_t25": [
+     0.5093333333333333,
+     23.709878410657677
+    ]
+   },
+   "robot_segglobal": {
+    "comb_t15": [
+     0.39166666666666666,
+     6.929089605932365
+    ],
+    "comb_t20": [
+     0.2916666666666667,
+     7.989105492224425
+    ],
+    "comb_t25": [
+     0.375,
+     12.361831737968393
+    ]
+   }
+  },
+  "combined": {
+   "gate": 1.0,
+   "center_reward": 0.005,
+   "hetero_sd": 0.4,
+   "slow_adapt_frac": 0.5,
+   "b_slow": 0.5,
+   "eta_inh": 0.0003,
+   "fb_deadzone": 0.06,
+   "inh_target": 15.0
+  }
+ },
+ "reused_v3_inh": [
+  "cartpole_mixed",
+  "pulse_order_padded_mixed",
+  "robot_segglobal"
+ ],
+ "diagnose": {
+  "v1": {
+   "n": 12,
+   "score": 187.54166666666666,
+   "sd": 82.75171814567119,
+   "rate": 19.964623493286847,
+   "peak_rate": 20.442219811030174,
+   "before_rest": 200.7520833333333,
+   "after_rest": 54.89166666666666
+  },
+  "v1_gate": {
+   "n": 12,
+   "score": 186.4354166666666,
+   "sd": 90.7625363607077,
+   "rate": 21.04313292700247,
+   "peak_rate": 21.477989359313252,
+   "before_rest": 194.35833333333332,
+   "after_rest": 14.408333333333331
+  },
+  "v1_centre": {
+   "n": 12,
+   "score": 197.43124999999998,
+   "sd": 97.32659003499973,
+   "rate": 21.228392067203576,
+   "peak_rate": 21.723899242189223,
+   "before_rest": 199.225,
+   "after_rest": 33.475
+  },
+  "v1_varied": {
+   "n": 12,
+   "score": 10.68125,
+   "sd": 2.0610876707126358,
+   "rate": 49.2308953036634,
+   "peak_rate": 57.43918523462337,
+   "before_rest": 10.804166666666667,
+   "after_rest": 11.012499999999998
+  },
+  "v2": {
+   "n": 12,
+   "score": 15.991666666666665,
+   "sd": 7.671229702695334,
+   "rate": 42.69058869425617,
+   "peak_rate": 55.513105421332945,
+   "before_rest": 14.652083333333335,
+   "after_rest": 12.102083333333333
+  }
+ },
+ "combined": {
+  "cartpole_mixed": {
+   "v2": {
+    "n": 12,
+    "score": 308.79375,
+    "sd": 124.23468724235009,
+    "rate": 17.199338265344842,
+    "peak_rate": 17.441103922324114
+   },
+   "v3_combined": {
+    "n": 12,
+    "score": 252.93125,
+    "sd": 123.31328410569488,
+    "rate": 14.25579380157111,
+    "peak_rate": 15.015206324543934
+   },
+   "v3_combined_yoked": {
+    "n": 12,
+    "score": 28.71041666666667,
+    "sd": 11.18263395105703,
+    "rate": 14.670152439990426,
+    "peak_rate": 15.2234900249319
+   },
+   "v3_elig": {
+    "n": 12,
+    "score": 271.62083333333334,
+    "sd": 106.9844725529095,
+    "rate": 16.275548279002987,
+    "peak_rate": 16.321370070721972
+   },
+   "v3_stf": {
+    "n": 12,
+    "score": 311.22499999999997,
+    "sd": 148.3688826570757,
+    "rate": 17.165993478620493,
+    "peak_rate": 17.354657614150753
+   },
+   "v3_inh": {
+    "n": 12,
+    "score": 252.93125,
+    "sd": 123.31328410569488,
+    "rate": 14.25579380157111,
+    "peak_rate": 15.015206324543934
+   }
+  },
+  "pulse_order_padded_mixed": {
+   "v2": {
+    "n": 12,
+    "score": 0.7303333333333333,
+    "sd": 0.03931997718794616,
+    "rate": 17.615553697352574,
+    "peak_rate": 18.02948063936133
+   },
+   "v3_combined": {
+    "n": 12,
+    "score": 0.6766666666666667,
+    "sd": 0.047751883986314324,
+    "rate": 12.772070882221522,
+    "peak_rate": 15.168439415743086
+   },
+   "v3_elig": {
+    "n": 12,
+    "score": 0.7326666666666667,
+    "sd": 0.03839823228254452,
+    "rate": 16.676885765231727,
+    "peak_rate": 16.84728796929758
+   },
+   "v3_stf": {
+    "n": 12,
+    "score": 0.7353333333333333,
+    "sd": 0.05781055791168777,
+    "rate": 17.872566689174057,
+    "peak_rate": 18.256857623396467
+   },
+   "v3_inh": {
+    "n": 12,
+    "score": 0.6766666666666667,
+    "sd": 0.047751883986314324,
+    "rate": 12.772070882221522,
+    "peak_rate": 15.168439415743086
+   }
+  },
+  "cartpole_segstim": {
+   "v2": {
+    "n": 12,
+    "score": 15.991666666666665,
+    "sd": 7.671229702695334,
+    "rate": 42.69058869425617,
+    "peak_rate": 55.513105421332945,
+    "before_rest": 14.652083333333335,
+    "after_rest": 12.102083333333333
+   },
+   "v3_combined": {
+    "n": 12,
+    "score": 36.75416666666667,
+    "sd": 14.915381906751245,
+    "rate": 13.387087098752156,
+    "peak_rate": 17.33052187055805,
+    "before_rest": 37.60208333333333,
+    "after_rest": 19.879166666666666
+   },
+   "v3_combined_yoked": {
+    "n": 12,
+    "score": 19.829166666666666,
+    "sd": 2.8498371830153686,
+    "rate": 15.423055211138047,
+    "peak_rate": 16.53997562421063
+   },
+   "v3_deadzone": {
+    "n": 12,
+    "score": 98.44583333333333,
+    "sd": 82.62559849414194,
+    "rate": 19.366004977527982,
+    "peak_rate": 19.50858991519486,
+    "before_rest": 93.32083333333333,
+    "after_rest": 38.233333333333334
+   },
+   "v3_localgate": {
+    "n": 12,
+    "score": 12.5,
+    "sd": 4.952593443659778,
+    "rate": 46.82876504058688,
+    "peak_rate": 56.62610304376943,
+    "before_rest": 12.887499999999998,
+    "after_rest": 11.695833333333333
+   }
+  },
+  "robot_segglobal": {
+   "v2": {
+    "n": 12,
+    "score": 0.21041666666666667,
+    "sd": 0.14120356571169498,
+    "rate": 32.18417538938307,
+    "peak_rate": 46.82130716040271
+   },
+   "v3_combined": {
+    "n": 12,
+    "score": 0.44375000000000003,
+    "sd": 0.1477578639654633,
+    "rate": 7.8247248771581654,
+    "peak_rate": 14.23019271468276
+   },
+   "v3_inh": {
+    "n": 12,
+    "score": 0.44375000000000003,
+    "sd": 0.1477578639654633,
+    "rate": 7.8247248771581654,
+    "peak_rate": 14.23019271468276
+   }
+  }
+ },
+ "tests": [
+  {
+   "family": "diagnose (cart-pole, stimulation)",
+   "comparison": "v1 + slower gate vs v1",
+   "group": "cartpole_segstim",
+   "n": 12,
+   "diff": -1.1062499999999982,
+   "wins": 6,
+   "p": 0.955078125,
+   "p_holm": 1.0
+  },
+  {
+   "family": "diagnose (cart-pole, stimulation)",
+   "comparison": "v1 + centre reward vs v1",
+   "group": "cartpole_segstim",
+   "n": 12,
+   "diff": 9.88958333333333,
+   "wins": 7,
+   "p": 0.6328125,
+   "p_holm": 1.0
+  },
+  {
+   "family": "diagnose (cart-pole, stimulation)",
+   "comparison": "v1 + varied neurons vs v1",
+   "group": "cartpole_segstim",
+   "n": 12,
+   "diff": -176.86041666666668,
+   "wins": 0,
+   "p": 0.00048828125,
+   "p_holm": 0.001953125
+  },
+  {
+   "family": "diagnose (cart-pole, stimulation)",
+   "comparison": "v2 vs v1",
+   "group": "cartpole_segstim",
+   "n": 12,
+   "diff": -171.54999999999998,
+   "wins": 0,
+   "p": 0.00048828125,
+   "p_holm": 0.001953125
+  },
+  {
+   "family": "combined v3 vs v2",
+   "comparison": "v3 combined vs v2",
+   "group": "cartpole_mixed",
+   "n": 12,
+   "diff": -55.86249999999999,
+   "wins": 3,
+   "p": 0.0654296875,
+   "p_holm": 0.0654296875
+  },
+  {
+   "family": "combined v3 vs v2",
+   "comparison": "v3 combined vs v2",
+   "group": "pulse_order_padded_mixed",
+   "n": 12,
+   "diff": -0.05366666666666666,
+   "wins": 2,
+   "p": 0.00390625,
+   "p_holm": 0.0087890625
+  },
+  {
+   "family": "combined v3 vs v2",
+   "comparison": "v3 combined vs v2",
+   "group": "cartpole_segstim",
+   "n": 12,
+   "diff": 20.7625,
+   "wins": 11,
+   "p": 0.0009765625,
+   "p_holm": 0.00390625
+  },
+  {
+   "family": "combined v3 vs v2",
+   "comparison": "v3 combined vs v2",
+   "group": "robot_segglobal",
+   "n": 12,
+   "diff": 0.23333333333333336,
+   "wins": 10,
+   "p": 0.0029296875,
+   "p_holm": 0.0087890625
+  },
+  {
+   "family": "combined v3 vs shuffled",
+   "comparison": "v3 combined vs v3 combined, shuffled",
+   "group": "cartpole_mixed",
+   "n": 12,
+   "diff": 224.22083333333333,
+   "wins": 12,
+   "p": 0.00048828125,
+   "p_holm": 0.0009765625
+  },
+  {
+   "family": "combined v3 vs shuffled",
+   "comparison": "v3 combined vs v3 combined, shuffled",
+   "group": "cartpole_segstim",
+   "n": 12,
+   "diff": 16.925,
+   "wins": 11,
+   "p": 0.0009765625,
+   "p_holm": 0.0009765625
+  }
+ ],
+ "secondary_unadjusted": [
+  {
+   "group": "cartpole_segstim",
+   "comparison": "firing rate: v1 + slower gate vs v1",
+   "n": 12,
+   "diff": 1.0785094337156187,
+   "wins": 11,
+   "p": 0.0009765625
+  },
+  {
+   "group": "cartpole_segstim",
+   "comparison": "score after rest: v1 + slower gate vs v1",
+   "n": 12,
+   "diff": -40.48333333333333,
+   "wins": 3,
+   "p": 0.0556640625
+  },
+  {
+   "group": "cartpole_segstim",
+   "comparison": "firing rate: v1 + centre reward vs v1",
+   "n": 12,
+   "diff": 1.263768573916724,
+   "wins": 12,
+   "p": 0.00048828125
+  },
+  {
+   "group": "cartpole_segstim",
+   "comparison": "score after rest: v1 + centre reward vs v1",
+   "n": 12,
+   "diff": -21.416666666666668,
+   "wins": 6,
+   "p": 0.4306640625
+  },
+  {
+   "group": "cartpole_segstim",
+   "comparison": "firing rate: v1 + varied neurons vs v1",
+   "n": 12,
+   "diff": 29.26627181037655,
+   "wins": 12,
+   "p": 0.00048828125
+  },
+  {
+   "group": "cartpole_segstim",
+   "comparison": "score after rest: v1 + varied neurons vs v1",
+   "n": 12,
+   "diff": -43.87916666666666,
+   "wins": 1,
+   "p": 0.00244140625
+  },
+  {
+   "group": "cartpole_segstim",
+   "comparison": "firing rate: v2 vs v1",
+   "n": 12,
+   "diff": 22.725965200969313,
+   "wins": 12,
+   "p": 0.00048828125
+  },
+  {
+   "group": "cartpole_segstim",
+   "comparison": "score after rest: v2 vs v1",
+   "n": 12,
+   "diff": -42.78958333333333,
+   "wins": 2,
+   "p": 0.02685546875
+  },
+  {
+   "group": "cartpole_mixed",
+   "comparison": "firing rate: v3 combined vs v2",
+   "n": 12,
+   "diff": -2.9435444637737285,
+   "wins": 0,
+   "p": 0.00048828125
+  },
+  {
+   "group": "cartpole_mixed",
+   "comparison": "score: v3 combined vs best single change (v3 short-term facilitation)",
+   "n": 12,
+   "diff": -58.29374999999999,
+   "wins": 4,
+   "p": 0.16015625
+  },
+  {
+   "group": "pulse_order_padded_mixed",
+   "comparison": "firing rate: v3 combined vs v2",
+   "n": 12,
+   "diff": -4.8434828151310505,
+   "wins": 0,
+   "p": 0.00048828125
+  },
+  {
+   "group": "pulse_order_padded_mixed",
+   "comparison": "score: v3 combined vs best single change (v3 short-term facilitation)",
+   "n": 12,
+   "diff": -0.05866666666666665,
+   "wins": 1,
+   "p": 0.00146484375
+  },
+  {
+   "group": "cartpole_segstim",
+   "comparison": "firing rate: v3 combined vs v2",
+   "n": 12,
+   "diff": -29.303501595504006,
+   "wins": 0,
+   "p": 0.00048828125
+  },
+  {
+   "group": "cartpole_segstim",
+   "comparison": "score: v3 combined vs best single change (v3 feedback dead zone)",
+   "n": 12,
+   "diff": -61.69166666666666,
+   "wins": 1,
+   "p": 0.00146484375
+  },
+  {
+   "group": "robot_segglobal",
+   "comparison": "firing rate: v3 combined vs v2",
+   "n": 12,
+   "diff": -24.359450512224907,
+   "wins": 0,
+   "p": 0.00048828125
+  },
+  {
+   "group": "robot_segglobal",
+   "comparison": "score: v3 combined vs best single change (v3 inhibitory plasticity)",
+   "n": 12,
+   "diff": 0.0,
+   "wins": 0,
+   "p": 1.0
+  },
+  {
+   "group": "cartpole_segstim",
+   "comparison": "score after rest: v3 combined vs v3_deadzone",
+   "n": 12,
+   "diff": -18.354166666666668,
+   "wins": 2,
+   "p": 0.00244140625
+  }
+ ]
+}

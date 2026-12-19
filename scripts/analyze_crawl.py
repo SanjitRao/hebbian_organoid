@@ -95,6 +95,8 @@ def write_table(out, silences):
     L = ["# Crawl changes: confirmation on seeds 22-33", "",
          "Chosen on seeds 100-102 (`results/crawl_choice.json`): drift change = `gate=1, center_reward=0.005`; "
          "memory change = `hetero_sd=0.4, slow_adapt_frac=0.5, b_slow=0.5` (varied neurons).", "",
+         "Version labels used from the walk round on: **Unchanged = v1** (the original organoid), **Both changes = v2** "
+         "(the crawl model). On pulse order, v2 is the memory change, since the centre reward only acts on cart-pole.", "",
          "## Cart-pole", "",
          "| Condition | Steps balanced | Full episodes | Ended at rail | Cart-velocity slope (should be +) | Rate (Hz) |",
          "|---|---|---|---|---|---|"]
@@ -109,7 +111,13 @@ def write_table(out, silences):
                  " | ".join(f"{r['accuracy_by_silence_ms'][m]:.2f}" for m in silences) + f" | {r['rate']:.1f} |")
     L += ["", "Caution: each episode first holds its opening frame for 100 ms. Only in the 200 ms trials is that frame "
           "already the first pulse, which then lasts 160 ms instead of 60, so accuracy at 200 ms is not a fair measure "
-          "of memory."]
+          "of memory.",
+          "", "**Correction (walk round, seeds 34-45).** The trials were rerun with a silent first frame "
+          "(`pulse_order_padded`; see [walk_table.md](walk_table.md)). The 200 ms advantage then disappears: v2, which "
+          "includes the memory change, is level with v1 at 200 ms (+0.001, 5 of 12 seeds, p = 0.94), and its overall "
+          "gain is not significant (+0.005, p = 0.56). Read the significant memory result below as better accuracy "
+          "while the pulses touch (-60 and 0 ms), not as longer memory. In both rounds accuracy at 100 ms was "
+          "slightly lower with the change."]
     L += ["", "## Tests on the final score (exact paired sign flip, Holm within family)", "",
           "| Family | Comparison | Mean difference | Seeds better | p | p (Holm) |", "|---|---|---|---|---|---|"]
     for k, r in out["tests"].items():

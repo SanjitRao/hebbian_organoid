@@ -259,3 +259,71 @@ def test_both_tissue_loops_agree_when_the_options_are_neutral():
         e.raster = e.tissue.run(rates, e.stim.Win, 100, True)
     assert np.array_equal(a.raster, b.raster) and a.raster.any()
     assert np.allclose(a.tissue.V, b.tissue.V) and np.allclose(a.tissue.elig, b.tissue.elig, atol=1e-5)
+
+
+# --- walk (v3) options, all off by default ------------------------------------------------
+
+SEG_STIM = dict(layout="segregated", eta=0.6, feedback="dendrite")
+
+
+@pytest.mark.parametrize("change", [dict(elig_slow_mix=0.5), dict(stf_u=0.05), dict(eta_inh=1e-3),
+                                    dict(SEG_STIM, fb_deadzone=0.03), dict(SEG_STIM, local_gate=1.0)])
+def test_walk_options_run_learn_and_stay_physiological(change):
+    b = Experiment(FAST.but(**change))
+    W0 = b.tissue.W.copy()
+    b.train(5)
+    _, log = b.episode(learn=False, record=True)
+    assert np.isfinite(b.tissue.V).all() and not np.array_equal(W0, b.tissue.W)
+    assert 2 < log["raster"].mean() * 1000 < 60
+
+
+def test_facilitation_loop_agrees_with_the_others_when_release_never_changes():
+    a, b = Experiment(FAST.but(hetero_sd=1e-9)), Experiment(FAST.but(stf_u=1.0))   # u stays at 1 = u_ref
+    for e in (a, b):
+        organoid.network.seed_numba(3)
+        e.raster = e.tissue.run(e.stim.stim(np.array([1.0, 0.5, 0.05, 0.2])), e.stim.Win, 100, True)
+    assert np.array_equal(a.raster, b.raster) and a.raster.any()
+
+
+def test_facilitation_rises_after_spikes_and_recovers():
+    t = Experiment(FAST.but(stf_u=0.05)).tissue
+    t.u[:] = t.cfg.stf_u
+    t.run(np.zeros(t.phase.size), Experiment(FAST).stim.Win, 50, False)
+    assert (t.u >= t.cfg.stf_u - 1e-12).all() and t.u.max() > t.cfg.stf_u
+
+
+def test_inhibitory_plasticity_strengthens_inhibition_of_overactive_neurons():
+    e = Experiment(FAST.but(eta_inh=1e-3, r_target=1.0))      # every neuron fires above a 1 Hz target
+    W0 = e.tissue.W[: e.tissue.ne, e.tissue.ne:].copy()
+    e.tissue.run(np.zeros(e.stim.Win.shape[0]), e.stim.Win, 200, True)
+    assert e.tissue.W[: e.tissue.ne, e.tissue.ne:].sum() > W0.sum()
+    assert (e.tissue.W[: e.tissue.ne, e.tissue.ne:] <= e.tissue.cfg.w_inh_max).all()
+
+
+def test_inhibitory_plasticity_target_overrides_r_target():
+    W = []
+    for target in (1.0, 500.0):       # below every neuron's rate, then above it
+        e = Experiment(FAST.but(eta_inh=1e-3, inh_target=target))
+        W0 = e.tissue.W[: e.tissue.ne, e.tissue.ne:].sum()
+        e.tissue.run(np.zeros(e.stim.Win.shape[0]), e.stim.Win, 200, True)
+        W.append(e.tissue.W[: e.tissue.ne, e.tissue.ne:].sum() - W0)
+    assert W[0] > 0 > W[1]
+
+
+def test_dead_zone_silences_small_readings_only():
+    e = Experiment(FAST.but(**SEG_STIM, fb_deadzone=0.05))
+    e.tissue.run(np.zeros(e.stim.Win.shape[0]), e.stim.Win, 20, False)
+    m = e.tissue.third
+    assert (m == 0).any() and np.isfinite(m).all()
+
+
+def test_local_gate_is_per_neuron_and_between_zero_and_one():
+    e = Experiment(FAST.but(**SEG_STIM, local_gate=1.0))
+    e.train(3)
+    g = e._local_gate(e.tissue.third)
+    assert g.shape == (e.tissue.n,) and (g >= 0).all() and (g <= 1 + 1e-9).all()
+
+
+def test_padded_pulse_order_starts_silent():
+    env = TASKS["pulse_order_padded"](np.random.default_rng(0))
+    assert (env.X[:, 0] == env.X.min()).all()          # inputs are rescaled: silence is the minimum

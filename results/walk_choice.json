@@ -1,0 +1,118 @@
+{
+ "elig": {
+  "name": "elig_500",
+  "change": {
+   "elig_slow_mix": 0.5,
+   "tau_elig_slow": 500.0
+  },
+  "target": "cartpole_mixed",
+  "measure": "final score",
+  "beat_v2_in_tuning": false,
+  "mean_measure_and_rate": {
+   "v2": [
+    363.1666666666667,
+    17.248038541727002
+   ],
+   "elig_500": [
+    272.59166666666664,
+    16.173201662374577
+   ],
+   "elig_1000": [
+    225.6833333333333,
+    16.319069152332677
+   ]
+  }
+ },
+ "stf": {
+  "name": "stf_0.05",
+  "change": {
+   "stf_u": 0.05
+  },
+  "target": "pulse_order_padded_mixed",
+  "measure": "final score",
+  "beat_v2_in_tuning": true,
+  "mean_measure_and_rate": {
+   "v2": [
+    0.6999999999999998,
+    18.45116132124805
+   ],
+   "stf_0.05": [
+    0.7040000000000001,
+    18.962860963320185
+   ],
+   "stf_0.1": [
+    0.6973333333333332,
+    19.151857870645276
+   ]
+  }
+ },
+ "inh": {
+  "name": "inh_3e-4",
+  "change": {
+   "eta_inh": 0.0003
+  },
+  "target": "robot_segglobal",
+  "measure": "final score",
+  "beat_v2_in_tuning": true,
+  "mean_measure_and_rate": {
+   "v2": [
+    0.08333333333333333,
+    41.79492157673284
+   ],
+   "inh_3e-4": [
+    0.39166666666666666,
+    6.929089605932365
+   ],
+   "inh_1.5e-3": [
+    0.325,
+    8.1664136067485
+   ]
+  }
+ },
+ "deadzone": {
+  "name": "dz_0.06",
+  "change": {
+   "fb_deadzone": 0.06
+  },
+  "target": "cartpole_segstim",
+  "measure": "score after rest",
+  "beat_v2_in_tuning": true,
+  "mean_measure_and_rate": {
+   "v2": [
+    10.2,
+    53.81659687999994
+   ],
+   "dz_0.03": [
+    20.633333333333336,
+    19.8464335763873
+   ],
+   "dz_0.06": [
+    21.400000000000002,
+    19.016816121267173
+   ]
+  }
+ },
+ "localgate": {
+  "name": "lg_1",
+  "change": {
+   "local_gate": 1.0
+  },
+  "target": "cartpole_segstim",
+  "measure": "final score",
+  "beat_v2_in_tuning": true,
+  "mean_measure_and_rate": {
+   "v2": [
+    9.833333333333334,
+    53.81659687999994
+   ],
+   "lg_1": [
+    12.6,
+    42.83641742378188
+   ],
+   "lg_2": [
+    10.133333333333333,
+    48.207270910583816
+   ]
+  }
+ }
+}

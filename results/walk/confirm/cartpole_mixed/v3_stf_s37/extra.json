@@ -1,0 +1,11 @@
+{
+ "full": 0.9166666666666666,
+ "rail": 0.08333333333333333,
+ "pole": 0.0,
+ "slope": {
+  "cart position": 5.496,
+  "cart velocity": -3.374,
+  "pole angle": 11.657,
+  "pole angular velocity": 11.532
+ }
+}

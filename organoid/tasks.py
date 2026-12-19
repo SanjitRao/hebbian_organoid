@@ -319,15 +319,15 @@ class TimeSeries(Task):
 DELAYS = (-3, 0, 2, 5)
 
 
-def pulse_order_trials(per_delay=250, seed=0, pulse=3, gap=2, respond=3, delays=DELAYS):
+def pulse_order_trials(per_delay=250, seed=0, pulse=3, gap=2, respond=3, delays=DELAYS, lead=0):
     """Pulse A then B (label 1) or B then A (label 0), then silence, then the answer is read."""
     rng = np.random.default_rng(seed)
-    T = 2 * pulse + gap + max(delays) + respond
+    T = lead + 2 * pulse + gap + max(delays) + respond
     X, y, delay = [], [], []
     for d in delays:
         for i in range(per_delay):
             x, first = np.zeros((T, 2)), i % 2             # first = 0: A comes first
-            start = max(delays) - d                          # so that every trial ends with the answer
+            start = lead + max(delays) - d                   # so that every trial ends with the answer
             x[start: start + pulse, first] = 1.0
             x[start + pulse + gap: start + 2 * pulse + gap, 1 - first] = 1.0
             X.append(x); y.append(1 - first); delay.append(d)
@@ -338,9 +338,10 @@ def pulse_order_trials(per_delay=250, seed=0, pulse=3, gap=2, respond=3, delays=
 class PulseOrder(TimeSeries):
     """Which of two pulses came last? Nothing on the electrodes says so once the pulses are over."""
     delays = DELAYS
+    lead = 0
 
     def __init__(self, rng, dt=0.02, max_steps=500):
-        X, y, self.delay = pulse_order_trials(delays=self.delays)
+        X, y, self.delay = pulse_order_trials(delays=self.delays, lead=self.lead)
         super().__init__(rng, X, y, "classify", names=("pulse A", "pulse B"), dt=dt)
         # Pulses are rare, so +-2 s.d. is a poor range: map off and on to the two ends instead.
         self.X, self.mean, self.half = 2 * X - 1, np.full(2, 0.5), np.full(2, 0.5)
@@ -351,8 +352,14 @@ class PulseOrderLong(PulseOrder):
     delays = (-3, 0, 5, 10)
 
 
+class PulseOrderPadded(PulseOrderLong):
+    """PulseOrderLong with one silent sample first. Each episode holds its first sample for 100 ms to
+    settle, so without it the first pulse of the 200 ms trials lasted 160 ms instead of 60."""
+    lead = 1
+
+
 TASKS = {"cartpole": CartPoleTask, "tracking": Tracking, "pong": Pong, "robot": Robot, "pulse_order": PulseOrder,
-         "pulse_order_long": PulseOrderLong}
+         "pulse_order_long": PulseOrderLong, "pulse_order_padded": PulseOrderPadded}
 
 # What differs from the cart-pole settings, for each task. Everything else is shared.
 # Chosen on seeds 100-102 (scripts/tune_tasks.py, results/tuning.csv).
@@ -364,4 +371,4 @@ SETTINGS = {
     "pulse_order": dict(force_max=1.0, signal_rms=0.1, eta_homeo=3e-4, gamma=0.0, gamma2=0.0),
     "series": dict(force_max=1.0, signal_rms=0.1, eta_homeo=1e-3, critic_warmup=10, gamma=0.0, gamma2=0.0),
 }
-SETTINGS["pulse_order_long"] = SETTINGS["pulse_order"]
+SETTINGS["pulse_order_long"] = SETTINGS["pulse_order_padded"] = SETTINGS["pulse_order"]

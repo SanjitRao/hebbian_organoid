@@ -29,6 +29,7 @@ class Experiment:
         self.steps = 0                    # total training steps experienced
         self.history = []                 # score of each training episode (cart-pole: steps balanced)
         self._past = []                   # past modulator values, for the yoked control
+        self.ms_local = self.ms_ref = None  # per-neuron gate (local_gate), set on first use
 
     def modulator(self, s, s2, failed, reward=None):
         """The training signal, rescaled to a standard size if cfg.signal_rms is set."""
@@ -77,9 +78,24 @@ class Experiment:
         c, t = self.cfg, self.tissue
         if c.feedback == "dendrite":
             mod = t.third
+            if c.local_gate > 0:
+                gate = self._local_gate(mod)
         elif c.feedback == "soma":
             mod = c.soma_mod
         t.learn(gate * mod)
+
+    def _local_gate(self, m):
+        """Each neuron's own gate, in place of the global one: (recent / largest) mean-square reading.
+
+        Large readings are frequent while the tissue fails often and rarer as it improves, so this
+        stands in for performance using only what the neuron receives.
+        """
+        c = self.cfg
+        if self.ms_local is None:
+            self.ms_local, self.ms_ref = m * m, m * m + 1e-12
+        self.ms_local = self.ms_local + (m * m - self.ms_local) / c.tau_local_gate
+        self.ms_ref = np.maximum(self.ms_ref, self.ms_local)
+        return (self.ms_local / self.ms_ref) ** (c.local_gate / 2)
 
     def episode(self, learn=True, record=False):
         c, t = self.cfg, self.tissue

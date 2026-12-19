@@ -28,6 +28,8 @@ class Config:
     slow_adapt_frac: float = 0.0 # share of excitatory neurons with slow adaptation (0 = off)
     tau_w_slow: float = 1500.0   # their adaptation time, drawn within +-33%
     b_slow: float = 0.15         # their adaptation jump per spike (mV)
+    stf_u: float = 0.0           # short-term facilitation: release probability at rest (0 = off)
+    tau_fac: float = 1000.0      # its recovery time; efficacy is 1 at the target rate
     i_bg: float = 11.0           # tonic background depolarisation (mV)
     w_exc: float = 0.12          # mean initial E->* weight
     w_inh: float = 0.4           # mean initial I->* weight
@@ -51,6 +53,10 @@ class Config:
     tau_dend: float = 20.0       # dendritic time constant
     tau_dmean: float = 10000.0   # running mean of dendritic drive
     soma_mod: float = 0.05       # soma only: constant third factor (no signal is read out)
+    fb_deadzone: float = 0.0     # dendrite only: readings smaller than this are ignored (0 = off)
+    local_gate: float = 0.0      # dendrite only: each neuron gates its own learning (exponent; 0 = off,
+                                 # global gate used). Replaces the global gate when on.
+    tau_local_gate: float = 5000.0  # control steps over which a neuron averages its squared readings
 
     # --- MEA --------------------------------------------------------------
     electrodes_per_var: int = 4  # tuned electrodes for each state variable
@@ -83,6 +89,11 @@ class Config:
     tau_post: float = 20.0       # postsynaptic trace (stdp only)
     a_minus: float = 1.05        # LTD/LTP ratio (stdp only)
     tau_elig: float = 50.0       # eligibility trace
+    elig_slow_mix: float = 0.0   # share of a second, slower eligibility trace (0 = off)
+    tau_elig_slow: float = 1000.0  # its decay time; scaled so a coincidence earns the same total credit
+    eta_inh: float = 0.0         # inhibitory plasticity towards r_target (0 = off)
+    w_inh_max: float = 1.6       # bound on inhibitory weights
+    inh_target: float = 0.0      # rate (Hz) inhibitory plasticity holds neurons at (0 = r_target)
     tau_rate: float = 2000.0     # slow rate estimate (cov rule, homeostasis)
     r_target: float = 15.0       # homeostatic target rate (Hz)
     eta_homeo: float = 1e-4      # synaptic scaling strength per control step

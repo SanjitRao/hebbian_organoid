@@ -21,7 +21,8 @@ def checkpoint(exp, folder):
     t = exp.tissue
     path = Path(folder) / f"ckpt_{exp.steps:08d}.npz"
     np.savez_compressed(path, W=t.W, W_slow=t.W_slow, r_slow=t.r_slow, x_mean=t.x_mean, d_mean=t.d_mean,
-                        critic=exp.critic.w, steps=exp.steps, history=np.array(exp.history), power=exp.power)
+                        critic=exp.critic.w, steps=exp.steps, history=np.array(exp.history), power=exp.power,
+                        **({} if exp.ms_local is None else dict(ms_local=exp.ms_local, ms_ref=exp.ms_ref)))
     return path
 
 
@@ -93,4 +94,6 @@ def load_run(folder, at=None):
     exp.steps, exp.history = int(d["steps"]), d["history"].tolist()
     if "power" in d:
         exp.power = float(d["power"])
+    if "ms_local" in d:
+        exp.ms_local, exp.ms_ref = d["ms_local"].copy(), d["ms_ref"].copy()
     return exp

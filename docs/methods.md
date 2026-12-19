@@ -347,6 +347,44 @@ pulse order with silences of 0, 100 and 200 ms for memory). A rule fixed in adva
 among changes keeping the rate below 25 Hz (`results/crawl_choice.json`). The choices were then tested on seeds
 22-33 with shuffled-feedback controls (`docs/crawl_table.md`).
 
+## 16. Optional tissue properties ("walk")
+
+Also off by default, with the same bit-identity guarantee. Versions: **v1** is the original organoid, **v2** the
+crawl model (`gate=1`, `center_reward=0.005`, varied neurons), and each **v3** is v2 plus one of these.
+
+**Slow eligibility trace** (`elig_slow_mix` $`=m`$, `tau_elig_slow` $`=\tau_s`$). A second trace $`e^s`$
+collects the same coincidences but decays with $`\tau_s`$. Learning uses
+$`(1-m)\,e+m\,(\tau_e/\tau_s)\,e^s`$, so a coincidence earns the same total credit, spread over a longer time.
+Aim: credit for slowly changing inputs such as cart velocity. Motivation: synaptic tags that last seconds to
+minutes [21].
+
+**Short-term facilitation** (`stf_u` $`=U`$, `tau_fac` $`=\tau_F`$). Each excitatory neuron has a release
+variable $`u_j`$ that relaxes to $`U`$ with time constant $`\tau_F`$ and jumps by $`U(1-u_j)`$ at each of its
+spikes. Its synaptic input is scaled by $`u_j/u_{\mathrm{ref}}`$, where $`u_{\mathrm{ref}}`$ is the steady
+value at the target rate, so the mean drive is unchanged. Aim: memory across silences [22].
+
+**Inhibitory plasticity** (`eta_inh`, `inh_target` $`=r_I`$, default $`r_{\text{target}}`$, `w_inh_max`). Summed
+over each 20 ms window of length $`T`$, with spike counts $`n`$:
+
+```math
+\Delta W_{ik}=\eta_I\,(n_i-r_I T)\,n_k,\qquad i\ \text{excitatory},\ k\ \text{inhibitory},\qquad
+0\le W_{ik}\le w_{I,\max}
+```
+
+Aim: stop runaway firing [23].
+
+**Feedback dead zone** (`fb_deadzone` $`=\theta`$, stimulated feedback only). The dendritic reading becomes
+$`\mathrm{sign}(\mu_i)\max(|\mu_i|-\theta,0)`$. Aim: stop small fluctuations during rest acting as feedback.
+
+**Per-neuron gate** (`local_gate` $`=k`$, stimulated feedback only). The global gate $`h`$ is replaced by
+$`(\langle\mu_i^2\rangle/\max_t\langle\mu_i^2\rangle)^{k/2}`$, a running mean over `tau_local_gate` steps.
+Aim: a gate each neuron could compute from its own input.
+
+**How they were chosen.** Each was tuned on seeds 100-102 on its target task, picked by a fixed rule (best mean
+score, rate below 25 Hz; for the dead zone, the score after 10 minutes of rest), and tested on seeds 34-45
+against v2 and against shuffled feedback (`docs/walk_table.md`). Pulse order uses `pulse_order_padded`, which
+begins with a silent frame so the 100 ms settling period no longer lengthens the first pulse.
+
 ## References
 
 1. Barto, Sutton & Anderson (1983). IEEE Trans. Syst. Man Cybern. SMC-13(5):834–846. doi:10.1109/TSMC.1983.6313077
@@ -369,3 +407,6 @@ among changes keeping the rate below 25 Hz (`results/crawl_choice.json`). The ch
 18. Fusi, Drew & Abbott (2005). Neuron 45(4):599–611. doi:10.1016/j.neuron.2005.02.001
 19. Masset et al. (2025). Nature 642:682–690. doi:10.1038/s41586-025-08929-9
 20. Payeur et al. (2021). Nat. Neurosci. 24(7):1010–1019. doi:10.1038/s41593-021-00857-x
+21. Frey & Morris (1997). Nature 385:533–536. doi:10.1038/385533a0
+22. Mongillo, Barak & Tsodyks (2008). Science 319:1543–1546. doi:10.1126/science.1150769
+23. Vogels, Sprekeler, Zenke, Clopath & Gerstner (2011). Science 334:1569–1573. doi:10.1126/science.1211095
